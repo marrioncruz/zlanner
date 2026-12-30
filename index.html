@@ -297,6 +297,59 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 .ydots{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
 .ydots i{width:6px;height:6px;border-radius:50%;background:var(--c);display:block}
 .ydots em{font:11px var(--label);font-style:normal}
+#books .bhero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:18px}
+@media(max-width:820px){#books .bhero{grid-template-columns:minmax(0,1fr)}}
+#books .shelf{display:flex;align-items:flex-end;gap:6px;min-height:210px;padding:14px 14px 0;border-bottom:10px solid var(--ink);border-radius:16px 16px 4px 4px;background:var(--soft);overflow-x:auto}
+#books .spine{flex:none;width:40px;border:2px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;background:var(--c);color:#1C1A17;padding:10px 0 0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:brise .55s var(--pop) both;transition:transform .25s var(--rise)}
+#books .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12px/1.1 var(--label);max-height:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#books .spine i{display:block;width:100%;background:var(--sun);border-top:2px solid var(--ink);transition:height .5s var(--rise)}
+#books .spine[aria-pressed=true]{transform:translateY(-12px)}
+#books .spine:hover{transform:translateY(-6px)}#books .spine[aria-pressed=true]:hover{transform:translateY(-12px)}
+#books .spine .star{position:absolute;top:-16px;font-size:14px;color:var(--ink)}
+#books .spine.ghost{background:none;border-style:dashed;color:var(--ink);justify-content:center;height:150px}
+#books .spine.ghost span{transform:none;writing-mode:vertical-lr}
+@keyframes brise{from{opacity:0;transform:translateY(40px)}}
+#books .stat{display:grid;gap:10px;background:var(--panel);border-radius:16px;padding:18px}
+#books .stat .n{font:700 44px/1 var(--disp)}
+#books .stat label{font-family:var(--label);font-size:13px}
+#books .stat input{width:80px;min-height:40px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:4px 8px;font-size:16px}
+#books .bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;background:var(--soft);border-radius:16px;padding:16px;margin:0 0 18px;animation:rise .35s var(--rise) both}
+#books .bform .wide{grid-column:1/-1}
+#books .bform label,#books .fld label{display:block;font:700 12px var(--label);margin-bottom:4px}
+#books select,#books input[type=number],#books input[type=date]{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px;font-size:16px}
+#books .file{border:2px solid var(--ink);border-radius:18px;padding:20px;animation:rise .4s var(--rise) both}
+#books .fhead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+#books .fhead h2{margin:0;margin-right:auto}
+#books .fhead .by{font-family:var(--label);font-size:14px;display:block;margin-top:4px}
+#books .track{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:8px 0 18px}
+#books .track:before{content:"";position:absolute;left:6%;right:6%;top:22px;height:4px;background:var(--line);border-radius:4px}
+#books .track .fill{position:absolute;left:6%;top:22px;height:4px;background:var(--path);border-radius:4px;transform-origin:left;animation:grow .7s var(--rise) both;max-width:88%}
+#books .stg{position:relative;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 11px var(--label);color:var(--ink);min-height:44px}
+#books .stg b{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:15px;transition:background .3s}
+#books .stg.done b{background:var(--sun);color:#1C1A17;animation:pop .35s var(--pop) both}
+#books .stg.now b{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--path);animation:bpulse 1.8s ease-in-out infinite}
+@keyframes bpulse{50%{box-shadow:0 0 0 4px var(--bg),0 0 0 10px transparent}}
+#books details.st{border-top:2px solid var(--line);padding:4px 0}
+#books details.st[open]{padding-bottom:16px}
+#books details.st summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;font-size:18px;list-style:none}
+#books details.st summary::-webkit-details-marker{display:none}
+#books details.st summary .k{font:700 12px var(--label);border:1.5px solid currentColor;border-radius:999px;padding:2px 9px}
+#books details.st summary .ok{margin-left:auto;font:700 12px var(--label);color:var(--muted)}
+#books .hint{color:var(--muted);font-size:15px;margin:0 0 10px;max-width:70ch}
+#books .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+#books .fld{margin-bottom:10px}
+#books .rows{display:grid;gap:8px;margin-bottom:8px}
+#books .row{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:start;animation:rise .3s var(--rise) both}
+#books .row.q{grid-template-columns:80px minmax(0,1.3fr) minmax(0,1fr) 44px}
+@media(max-width:640px){#books .row,#books .row.q{grid-template-columns:minmax(0,1fr) 44px}#books .row>*:not(.x){grid-column:1}}
+#books .row input{min-height:44px}
+#books .x{min-height:44px;border:2px solid var(--line);border-radius:10px;background:none;font-size:18px}
+#books .stdone{margin-top:6px}
+#books .formpick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#books textarea.big{min-height:300px}
+#books .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#books .empty{background:var(--soft);border-radius:16px;padding:20px;max-width:68ch}
+@media (prefers-reduced-motion:reduce){#books *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -309,7 +362,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <button class="edit" id="edit" type="button" aria-pressed="false">Edit plan</button>
 </div>
 <div class="wrap"><nav class="tabs" aria-label="Sections">
-  <a href="#front">This month</a><a href="#runway">Runway</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#year">Year</a><a href="#week">Week</a><a href="#review">Review</a><a href="#skills">Zyllabus</a>
+  <a href="#front">This month</a><a href="#runway">Runway</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#year">Year</a><a href="#week">Week</a><a href="#review">Review</a><a href="#books">Books</a><a href="#skills">Zyllabus</a>
 </nav></div></header>
 
 <main class="wrap">
@@ -404,6 +457,12 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
     <div id="rgoals"></div>
     <div class="panel" id="rqs"></div>
   </div>
+</section>
+
+<section data-v="books" id="books">
+  <h1>Books, studied closely</h1>
+  <p class="lede">One shelf for every book you read in 2027. Each book gets the whole book report process, from choosing it to a finished report you file for your own writing. Your weekly Book study block sits in the Week view.</p>
+  <div id="booksapp"></div>
 </section>
 
 <section data-v="skills">
@@ -752,9 +811,102 @@ function calImport(j){
   calPut(c);return [add,addN];
 }
 
+/* books: a study file for every 2027 book. Titles and notes live in this browser (and your backups), never in this page. */
+const BSTG=[
+ ['Choose','Why this book, and why now?'],
+ ['Preview','Before page one: cover, flap, first page, what you expect.'],
+ ['Read','Read with a pencil. Log each sitting: where you were and what you noticed.'],
+ ['Notes','Collect passages, then look at the book through each lens.'],
+ ['Outline','Your report in three lines before you draft it.'],
+ ['Draft','Write the report in the form you choose.'],
+ ['Revise','Read it back cold, then make it true and tight.'],
+ ['File','Take what the book taught you into your own work.']];
+const BFORMS={review:['Review essay','The literary review, as a magazine runs it.','The book in one line (title, author, press, year, pages)\n\nWhat the book is doing\n\nTwo passages, read closely\n\nWhere it sits in its tradition and in the author\u2019s work\n\nMy judgment'],
+ reader:['Reader\u2019s report','The memo a publisher or agent writes.','Header: title, author, form, length, date\n\nSynopsis\n\nVoice\n\nStructure\n\nCharacters\n\nProse\n\nComparable titles\n\nRecommendation'],
+ analysis:['Critical analysis','The academic version, with page numbers.','Thesis\n\nEvidence (with page numbers)\n\nCounterargument\n\nConclusion\n\nWorks cited']};
+const BCOL=['var(--cre)','var(--car)','var(--hom)','var(--com)','var(--sun)','var(--path)','var(--skl)'];
+const BFORM=['Novel','Short stories','Essays','Memoir','Poetry','Reportage or nonfiction','Play','Other'];
+let bAdd=false;
+function B(){if(!S.books||typeof S.books!=='object')S.books={goal:0,list:[],sel:''};if(!Array.isArray(S.books.list))S.books.list=[];return S.books}
+function bSave(now){const b=B();if(now)put('books',b);else later('books',()=>put('books',b))}
+function bCur(){const b=B();return b.list.find(x=>x.id===b.sel)||null}
+function bDone(k){return Object.keys(k.stg||{}).filter(i=>k.stg[i]).length}
+function bNow(k){for(let i=0;i<8;i++)if(!(k.stg||{})[i])return i;return 8}
+function bHash(s){let n=0;for(const c of String(s))n=(n*31+c.charCodeAt(0))>>>0;return n}
+function bF(k,f){return esc((k.f||{})[f]||'')}
+function bTA(k,f,lab,ph,big){return `<div class="fld"><label for="bk-${f}">${lab}</label><textarea id="bk-${f}" data-bkf="${f}" ${big?'class="big"':''} placeholder="${esc(ph||'')}">${bF(k,f)}</textarea></div>`}
+function books(){
+  const b=B(),cur=bCur(),studied=b.list.filter(k=>bDone(k)===8).length;
+  let h=`<div class="bhero"><div class="shelf" role="group" aria-label="Your 2027 shelf">`;
+  h+=b.list.map((k,i)=>{const d=bDone(k),ht=Math.round(140+(k.pages?Math.min(+k.pages,900)/900*60:bHash(k.id)%50));return `<button type="button" class="spine" data-bksel="${k.id}" aria-pressed="${k.id===b.sel}" style="--c:${BCOL[bHash(k.id)%BCOL.length]};height:${ht}px;animation-delay:${i*70}ms" aria-label="${esc(k.t)}, ${d} of 8 stages">${d===8?'<span class="star" aria-hidden="true">\u2605</span>':''}<span>${esc(k.t)}</span><i style="height:${Math.round(d/8*40)}px"></i></button>`}).join('');
+  h+=`<button type="button" class="spine ghost" data-bkadd="1" aria-expanded="${bAdd}" style="animation-delay:${b.list.length*70}ms"><span>+ Add a book</span></button></div>`;
+  const goal=+b.goal||0;
+  h+=`<div class="stat"><div><span class="n">${studied}</span> <span class="mono">${goal?`of ${goal} books studied`:'books studied'}</span></div><div class="meter" aria-hidden="true"><i style="width:${goal?Math.min(100,studied/goal*100):0}%"></i></div><div class="mono muted">${b.list.length} on the shelf \u00b7 ${b.list.length-studied} in progress</div><label for="bkgoal">Books I want to study in 2027 <input type="number" id="bkgoal" min="0" max="200" step="1" value="${goal||''}" placeholder="0"></label></div></div>`;
+  if(bAdd)h+=`<form class="bform" id="bkform" autocomplete="off"><div class="wide"><label for="bkt">Title</label><input type="text" id="bkt" required></div><div><label for="bka">Author</label><input type="text" id="bka"></div><div><label for="bkfm">Form</label><select id="bkfm">${BFORM.map(x=>`<option>${x}</option>`).join('')}</select></div><div><label for="bkp">Pages</label><input type="number" id="bkp" min="1" max="5000" step="1"></div><div class="wide"><label for="bkw">Why this one, now?</label><input type="text" id="bkw"></div><div class="wide"><button class="btn" type="submit">Put it on the shelf</button> <button class="btn ghost" type="button" data-bkadd="0">Cancel</button> <span id="bkerr" class="mono" aria-live="polite" style="color:var(--path)"></span></div></form>`;
+  if(!b.list.length&&!bAdd)h+=`<div class="empty"><h2 style="margin-bottom:6px">Your shelf is empty</h2><p style="margin:0 0 12px">Add the first book you\u2019ll read in 2027. Everything you write here stays in this browser and in your planner backups.</p><button class="btn" type="button" data-bkadd="1">Add a book</button></div>`;
+  if(cur)h+=bFile(cur);
+  else if(b.list.length)h+=`<p class="muted">Tap a book on the shelf to open its study file.</p>`;
+  h+=`<div class="tools"><button class="btn ghost" type="button" id="bkexport">Download my 2027 reading</button><span class="mono muted" style="align-self:center">Every finished report in one file, ready for your year-end zine.</span></div>`;
+  $('#booksapp').innerHTML=h;
+}
+function bFile(k){
+  const nowI=bNow(k),d=bDone(k),stg=k.stg||{};
+  let h=`<article class="file" aria-label="Study file"><div class="fhead"><div><h2>${esc(k.t)}</h2><span class="by">${esc(k.au||'Author not set')} \u00b7 ${esc(k.form||'')}${k.pages?' \u00b7 '+esc(k.pages)+' pages':''}</span></div><span class="mono">${d} of 8 stages</span></div>`;
+  h+=`<div class="track" role="group" aria-label="Stages"><span class="fill" style="width:${Math.min(88,d/7*88)}%"></span>${BSTG.map(([n],i)=>`<button type="button" class="stg${stg[i]?' done':''}${i===nowI?' now':''}" data-bkgo="${i}" aria-label="${n}${stg[i]?', done':''}"><b>${stg[i]?'\u2713':i+1}</b>${n}</button>`).join('')}</div>`;
+  const body=[
+   ()=>`<div class="grid2">${bTA(k,'why','Why this book, now?','What pulled you to it, and what you hope it teaches you.')}<div><div class="fld"><label for="bk-press">Press and year</label><input type="text" id="bk-press" data-bkf="press" value="${bF(k,'press')}"></div><div class="grid2" style="gap:8px"><div class="fld"><label for="bk-start">Started</label><input type="date" id="bk-start" data-bkm="start" value="${esc(k.start||'')}"></div><div class="fld"><label for="bk-end">Finished</label><input type="date" id="bk-end" data-bkm="end" value="${esc(k.end||'')}"></div></div></div></div>`,
+   ()=>`<div class="grid2">${bTA(k,'expect','What I expect','From the cover, the flap, the reviews, the author.')}${bTA(k,'first','The first page','What the opening line and page promise.')}</div>`,
+   ()=>`<p class="hint">One row per sitting.</p><div class="rows">${(k.log||[]).map((r,i)=>`<div class="row"><input type="text" data-bkl="${i}:c" value="${esc(r.c)}" placeholder="Pages or chapter" aria-label="Pages or chapter"><textarea data-bkl="${i}:n" placeholder="What you noticed" aria-label="What you noticed">${esc(r.n)}</textarea><button type="button" class="x" data-bkdel="log:${i}" aria-label="Remove this sitting">\u00d7</button></div>`).join('')}</div><button class="btn ghost" type="button" data-bkrow="log">Add a sitting</button>`,
+   ()=>`<p class="hint">Passages worth returning to, then each lens.</p><div class="rows">${(k.pq||[]).map((r,i)=>`<div class="row q"><input type="text" data-bkq="${i}:p" value="${esc(r.p)}" placeholder="Page" aria-label="Page"><textarea data-bkq="${i}:q" placeholder="The passage" aria-label="The passage">${esc(r.q)}</textarea><textarea data-bkq="${i}:w" placeholder="Why it matters" aria-label="Why it matters">${esc(r.w)}</textarea><button type="button" class="x" data-bkdel="pq:${i}" aria-label="Remove this passage">\u00d7</button></div>`).join('')}</div><button class="btn ghost" type="button" data-bkrow="pq">Add a passage</button><div class="grid2" style="margin-top:14px">${bTA(k,'chars','Setting and characters','Who, where, and what they want.')}${bTA(k,'struct','Structure and form','How it is built: order, sections, time, point of view.')}${bTA(k,'voice','Voice and style','Sentences, diction, rhythm, register.')}${bTA(k,'themes','Themes','What it keeps returning to.')}</div>`,
+   ()=>`<div class="grid2">${bTA(k,'thesis','My claim about this book','One sentence you could defend.')}${bTA(k,'proof','My evidence','The two or three passages that prove it.')}${bTA(k,'sowhat','So what','Why it matters to a reader, and to you.')}</div>`,
+   ()=>{const rf=BFORMS[k.rf]?k.rf:'review';return `<div class="formpick seg" role="group" aria-label="Report form">${Object.keys(BFORMS).map(x=>`<button type="button" data-bkrf="${x}" aria-pressed="${x===rf}">${BFORMS[x][0]}</button>`).join('')}</div><p class="hint">${BFORMS[rf][1]} <button type="button" class="btn ghost" data-bkhead="1" style="min-height:36px;padding:4px 12px;font-size:14px">Add its headings</button></p>${bTA(k,'report','The report',BFORMS[rf][2],true)}`},
+   ()=>`${bTA(k,'rev','What changed in revision','Read it aloud a day later. Cut what you can\u2019t defend.')}`,
+   ()=>`<div class="grid2">${bTA(k,'steal','Craft to steal','A move you want to try in your own writing.')}${bTA(k,'mine','For my own work','Which of your stories this sits beside, and where work like this gets published.')}</div><div class="grid2"><div class="fld"><label for="bk-verdict">The book in one line</label><input type="text" id="bk-verdict" data-bkf="verdict" value="${bF(k,'verdict')}"></div><div class="fld"><label for="bk-rr">Would you read it again?</label><select id="bk-rr" data-bkm="rr"><option value="">Not yet decided</option>${['Yes','Maybe','No'].map(x=>`<option ${k.rr===x?'selected':''}>${x}</option>`).join('')}</select></div></div>`];
+  h+=BSTG.map(([n,hint],i)=>`<details class="st" id="bkst-${i}" ${i===(k.open??nowI)?'open':''}><summary><span class="k">${i+1}</span>${n}<span class="ok">${stg[i]?'Done '+esc(stg[i]):''}</span></summary><p class="hint">${hint}</p>${body[i]()}<div class="stdone"><button type="button" class="btn${stg[i]?' ghost':''}" data-bkst="${i}" aria-pressed="${!!stg[i]}">${stg[i]?'Undo: mark not done':'Mark '+n.toLowerCase()+' done'}</button></div></details>`).join('');
+  h+=`<div class="tools"><button class="btn ghost" type="button" data-bkcopy="1">Copy this report</button><button class="btn ghost" type="button" data-bkrm="1">Take it off the shelf</button><span id="bkmsg" class="mono" aria-live="polite"></span></div></article>`;
+  return h;
+}
+function bMd(k){const f=k.f||{},L=[`# ${k.t}`,`${k.au||''}${f.press?' \u00b7 '+f.press:''}${k.pages?' \u00b7 '+k.pages+' pages':''}`];
+  if(f.verdict)L.push('','> '+f.verdict);
+  if(f.report)L.push('','## Report ('+(BFORMS[k.rf]||BFORMS.review)[0]+')','',f.report);
+  if(f.steal)L.push('','## Craft to steal','',f.steal);
+  if(f.mine)L.push('','## For my own work','',f.mine);
+  return L.join('\n')}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-bksel],[data-bkadd],[data-bkgo],[data-bkst],[data-bkrow],[data-bkdel],[data-bkrf],[data-bkhead],[data-bkcopy],[data-bkrm],#bkexport');if(!t)return;
+  const b=B(),k=bCur();
+  if(t.dataset.bksel){b.sel=b.sel===t.dataset.bksel?'':t.dataset.bksel;bAdd=false;bSave(1);books();if(b.sel)setTimeout(()=>{const f=document.querySelector('#books .file');f&&f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})},60);}
+  else if(t.dataset.bkadd!==undefined){bAdd=t.dataset.bkadd==='1';books();if(bAdd)setTimeout(()=>$('#bkt')&&$('#bkt').focus(),30);}
+  else if(t.dataset.bkgo!==undefined&&k){k.open=+t.dataset.bkgo;bSave(1);books();const d=$('#bkst-'+k.open);d&&d.scrollIntoView({block:'start'});}
+  else if(t.dataset.bkst!==undefined&&k){const i=t.dataset.bkst;k.stg=k.stg||{};k.stg[i]=k.stg[i]?'':new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});if(i==='7'&&k.stg[i]&&!k.end)k.end=new Date().toISOString().slice(0,10);delete k.open;bSave(1);books();}
+  else if(t.dataset.bkrow&&k){const r=t.dataset.bkrow;k[r]=k[r]||[];k[r].push(r==='log'?{c:'',n:''}:{p:'',q:'',w:''});k.open=r==='log'?2:3;bSave(1);books();}
+  else if(t.dataset.bkdel&&k){const [r,i]=t.dataset.bkdel.split(':');(k[r]||[]).splice(+i,1);bSave(1);books();}
+  else if(t.dataset.bkrf&&k){k.rf=t.dataset.bkrf;k.open=5;bSave(1);books();}
+  else if(t.dataset.bkhead&&k){k.f=k.f||{};const tpl=(BFORMS[k.rf]||BFORMS.review)[2];k.f.report=(k.f.report?k.f.report+'\n\n':'')+tpl;k.open=5;bSave(1);books();}
+  else if(t.dataset.bkcopy&&k){const s=bMd(k);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{$('#bkmsg').textContent='Copied.'},()=>{$('#bkmsg').textContent='Copy didn\u2019t work here. Use Download my 2027 reading.'});}
+  else if(t.dataset.bkrm&&k){if(confirm('Take "'+k.t+'" and all its notes off your shelf?')){b.list=b.list.filter(x=>x!==k);b.sel='';bSave(1);books();}}
+  else if(t.id==='bkexport'){const ks=b.list.filter(x=>(x.f||{}).report||(x.f||{}).verdict);const md='# My 2027 reading\n\n'+(ks.length?ks.map(bMd).join('\n\n---\n\n'):'No reports yet.')+'\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='zlanner-2027-reading-'+new Date().toISOString().slice(0,10)+'.md';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='bkform')return;e.preventDefault();const t=$('#bkt').value.trim();if(!t){$('#bkerr').textContent='Add a title first';$('#bkt').focus();return}
+  const b=B(),id='b'+Date.now().toString(36),pg=parseInt($('#bkp').value,10);
+  b.list.push({id,t:t.slice(0,200),au:$('#bka').value.trim().slice(0,120),form:$('#bkfm').value,pages:pg>0?pg:'',start:'',end:'',rr:'',rf:'review',stg:{},f:{why:$('#bkw').value.trim()},log:[],pq:[]});
+  b.sel=id;bAdd=false;bSave(1);books();});
+document.addEventListener('input',e=>{const t=e.target,k=bCur();
+  if(t.id==='bkt'){const er=$('#bkerr');if(er)er.textContent=''}
+  if(!k&&t.id!=='bkgoal')return;
+  if(t.dataset.bkf){k.f=k.f||{};k.f[t.dataset.bkf]=t.value.slice(0,40000);bSave();}
+  else if(t.dataset.bkl){const [i,f]=t.dataset.bkl.split(':');if(k.log[i]){k.log[i][f]=t.value.slice(0,8000);bSave();}}
+  else if(t.dataset.bkq){const [i,f]=t.dataset.bkq.split(':');if(k.pq[i]){k.pq[i][f]=t.value.slice(0,8000);bSave();}}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='bkgoal'){const b=B();b.goal=Math.max(0,Math.min(200,parseInt(t.value,10)||0));bSave(1);books();}
+  else if(t.dataset.bkm){const k=bCur();if(k){k[t.dataset.bkm]=t.value;bSave(1);}}
+});
+if(!BLOCKS.some(b=>b.id==='book'))BLOCKS.push({id:'book',l:'Book study',n:'Read with a pencil, then one study stage',a:'cre',h:2,d:0});
+
 /* render + routing */
 const painted=new Set();
-const VIEWS={front:()=>{wheel();monthPanel()},runway:()=>{window.zRunway&&window.zRunway()},goals,outcomes,year,week,review,skills};
+const VIEWS={front:()=>{wheel();monthPanel()},runway:()=>{window.zRunway&&window.zRunway()},goals,outcomes,year,week,review,books,skills};
 function view(){const v=(location.hash||'#front').slice(1);return VIEWS[v]?v:'front'}
 function render(){
   const v=view();
