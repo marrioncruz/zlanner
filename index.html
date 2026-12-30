@@ -575,7 +575,7 @@ function year(){
     }
   });
   h+=`<div class="name"><i class="sw" style="background:var(--skl)"></i>Zyllabus dates (optional)</div>`;
-  for(let m=0;m<12;m++){h+=`<div class="${m%3===2?'qe':''}">${SKD.filter(d=>d[0]-1===m).map(()=>'<span class="dia" style="margin:2px"></span>').join('')}</div>`}
+  for(let m=0;m<12;m++){h+=`<div class="${m%3===2?'qe':''}">${SKD.filter(d=>d[0]===m).map(()=>'<span class="dia" style="margin:2px"></span>').join('')}</div>`}
   h+=`<div class="name"><i class="sw" style="background:var(--link)"></i>Your calendar dates</div>`;
   for(let m=0;m<12;m++){const it=calMonth(m).filter(x=>!x.auto);h+=`<div class="${m%3===2?'qe':''}"><a class="ydots" href="#front" data-ym="${m}" title="${esc(it.map(x=>fmtD(x.s)+' '+x.t).join(' · '))}" aria-label="${MONTHS[m]}: ${it.length} dates. Open the month">${it.slice(0,6).map(x=>`<i style="--c:${ckind(x.k)[2]}"></i>`).join('')}${it.length>6?`<em>+${it.length-6}</em>`:''}</a></div>`}
   $('#yeargrid').innerHTML=h;
