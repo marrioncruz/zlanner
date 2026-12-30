@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zlanner · 2027</title>
+<meta name="description" content="Zlanner: your 2027 life plan, one month at a time.">
+<meta name="apple-mobile-web-app-title" content="Zlanner">
+<meta name="theme-color" content="#F4EEDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23F4EEDF' stroke='%231C1A17' stroke-width='1.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='18' cy='18' r='7' fill='%23FFD84C' stroke='%231C1A17' stroke-width='1.5'/%3E%3Ccircle cx='31' cy='11' r='2.5' fill='%231C1A17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EEDF,#12142A);--ink:light-dark(#1C1A17,#F1E9D8);--panel:light-dark(#D4E0BA,#2A3326);
+--sun:#FFD84C;--link:light-dark(#2340C8,#8C9BFF);--onlink:light-dark(#fff,#12142A);--path:light-dark(#D93A22,#FF6A4D);
+--soft:light-dark(#ebe3cf,#1b1e38);--line:light-dark(#cfc6b0,#3a3f63);--muted:light-dark(#5b5549,#b9b2a3);
+--car:light-dark(#2340C8,#8C9BFF);--mny:#FFD84C;--hom:light-dark(#9fb57a,#9fb57a);--hlt:light-dark(#D93A22,#FF6A4D);--com:#8C9BFF;--fth:light-dark(#1C1A17,#F1E9D8);--cre:#FF6A4D;--skl:light-dark(#6f7f52,#c7d6a6);
+--body:"Instrument Sans","General Sans",system-ui,sans-serif;--label:"Space Mono",ui-monospace,monospace;--disp:"Grenze Gotisch",serif;
+--pop:cubic-bezier(.3,1.4,.5,1);--rise:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--link)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none}
+.brand b{font-family:var(--disp);font-size:28px;line-height:1}
+.brand span{font-family:var(--label);font-size:13px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.edit{border:2px solid var(--ink);background:none;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+body.editing .edit{background:var(--sun);color:#1C1A17;border-color:#1C1A17}
+.save{font-family:var(--label);font-size:13px;color:var(--muted)}
+main{padding:24px 0 60px}
+section[data-v]{display:none}section[data-v].on{display:block}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.lede{max-width:68ch;margin:0 0 20px;font-size:17px}
+.mono{font-family:var(--label);font-size:13px}
+.muted{color:var(--muted)}
+/* front */
+.front{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}}
+.wheel{position:relative}
+.wheel svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.wheel text{fill:var(--ink)}
+.mlab{cursor:pointer}
+.mlab:hover text,.mlab.sel text{fill:var(--link);font-weight:700}
+.orbit{transform-origin:320px 320px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{transform-box:fill-box;transform-origin:center;animation:pop .5s var(--pop) both}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s var(--rise) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.panel{background:var(--panel);border-radius:16px;padding:20px}
+.month-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.month-head h2{margin:0;margin-right:auto}
+.icon{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-size:18px;line-height:1}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:14px}
+.group{margin:14px 0 0}
+.group h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:8px;font-family:var(--label);font-weight:700}
+.sw{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);flex:none;display:inline-block}
+ul.ticks{list-style:none;margin:0;padding:0}
+ul.ticks li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+ul.ticks li:first-child{border-top:0}
+.tick{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:50%;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.tick:checked{background:var(--sun);border-color:#1C1A17}
+.tick:checked::after{content:"";width:12px;height:12px;background:#1C1A17;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pop .45s var(--pop)}
+.tick:checked+.tx .t{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+label.row{display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%;min-height:30px}
+.tx{flex:1}
+.tx small{display:block;color:var(--muted);font-size:14px}
+.first{background:var(--sun);color:#1C1A17;border-radius:12px;padding:12px 14px;margin:12px 0}
+.first .tick{background:#fff;border-color:#1C1A17}
+.first .tx small{color:#3d3a33}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--link);color:var(--onlink);border:0;font-weight:600;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+/* goals */
+.area{margin:34px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.area-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.area-head .code{font-family:var(--label);font-size:14px;padding:3px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+.area-head h2{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:16px;padding:18px;border-top:8px solid var(--c,var(--ink));animation:rise .5s var(--rise) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:6px}
+.qs{list-style:none;margin:8px 0 0;padding:0}
+.qs li{padding:8px 0;border-top:1px solid var(--line)}
+.qs .qn{font-family:var(--label);font-size:12px;font-weight:700;margin-right:6px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+textarea,input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:70px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--link);outline:none}
+.flabel{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+[data-e]{border-radius:4px}
+body.editing [data-e]{outline:1.5px dashed var(--link);outline-offset:2px;padding:0 2px;cursor:text}
+/* year */
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:minmax(150px,230px) repeat(12,minmax(34px,1fr));min-width:620px}
+.grid>div{padding:6px 4px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.grid .name{justify-content:flex-start;gap:8px;font-size:14px;font-weight:600;background:var(--bg);position:sticky;left:0;z-index:1}
+.grid .hd{font-family:var(--label);font-size:12px;border-top:0}
+.grid .qe{background:light-dark(rgba(255,216,76,.18),rgba(255,216,76,.07))}
+.cell{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);padding:0;position:relative}
+.cell.on{background:var(--c)}
+.cell.star{border-radius:0;border:0;background:none}
+.cell.star svg{width:30px;height:30px}
+.grid .row-rise{animation:rise .5s var(--rise) both}
+.dia{width:14px;height:14px;transform:rotate(45deg);background:var(--path);display:inline-block}
+/* week */
+.budget{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+.budget input[type=range]{width:min(320px,100%);accent-color:var(--link)}
+.meter{height:16px;border-radius:999px;background:var(--soft);overflow:hidden;border:1.5px solid var(--ink);width:min(420px,100%)}
+.meter i{display:block;height:100%;background:var(--sun);transition:width .5s var(--rise)}
+.meter.over i{background:var(--path)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:var(--soft);border-radius:14px;padding:12px;min-height:120px}
+.day h3{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}
+.day h3 span{font-family:var(--label);font-size:12px;font-weight:400}
+.blk{border-radius:10px;padding:8px 10px;margin-top:8px;background:var(--bg);border-left:6px solid var(--c);font-size:14px;animation:rise .4s var(--rise) both}
+.blk b{display:block;font-size:14px}
+.blk select{margin-top:6px;width:100%;font-size:16px;padding:6px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);min-height:40px}
+.monthly{margin-top:22px}
+.blk.opt{border:1.5px dashed var(--line);border-left:6px dashed var(--c);background:none;opacity:.85}
+.blk .tag{font-family:var(--label);font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border:1px solid currentColor;border-radius:999px}
+.optnote{font-size:14px;color:var(--muted)}
+/* review */
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.chip{flex:none;border:2px solid var(--ink);background:none;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.rv{grid-template-columns:minmax(0,1fr)}}
+.rrow{padding:12px 0;border-top:1px solid var(--line)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sun);color:#1C1A17;border-color:#1C1A17;font-weight:700}
+.seg button[data-s=behind][aria-pressed=true]{background:#ffe9a8}
+.seg button[data-s=stuck][aria-pressed=true]{background:var(--path);color:#fff;border-color:var(--path)}
+.seg button[data-s=done][aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--ink)}
+.sumbar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1.5px solid var(--ink);margin:8px 0 4px}
+.sumbar i{display:block;height:100%}
+/* skills */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:16px 0}
+.map div{background:var(--soft);border-radius:14px;padding:14px;border-left:6px solid var(--skl)}
+.map b{font-family:var(--label);font-size:13px}
+
+/* outcomes */
+.ostats{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 22px}
+.ostats .stat b{font-size:34px}
+.hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative;margin:0 0 30px}
+@media(max-width:860px){.hz{grid-template-columns:minmax(0,1fr)}}
+.hz>div{padding:0 18px 0 0;position:relative}
+.hz .yr{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.hz .yr b{font-family:var(--disp);font-size:46px;line-height:1}
+.hz .yr span{font-family:var(--label);font-size:13px}
+.hz .yr i{flex:1;height:2px;background:var(--ink);transform-origin:left;animation:grow .9s var(--rise) both}
+.hz>div:nth-child(2) .yr i{animation-delay:.25s}.hz>div:nth-child(3) .yr i{animation-delay:.5s;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
+@keyframes grow{from{transform:scaleX(0)}}
+.hz ul.ticks li{animation:rise .5s var(--rise) both}
+.hz .from{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.hz .from span{font-family:var(--label);font-size:11px;border:1px solid currentColor;border-radius:999px;padding:1px 7px}
+.hz .add{display:flex;gap:6px;margin-top:8px}.hz .add input{min-height:44px}
+.x{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;min-width:36px;min-height:36px;border-radius:50%}
+.x:hover{background:var(--soft);color:var(--ink)}
+.orow{display:grid;grid-template-columns:8px minmax(0,1.6fr) minmax(160px,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);animation:rise .5s var(--rise) both}
+.orow .bar8{align-self:stretch;border-radius:4px;background:var(--c)}
+.orow h3{margin:0 0 2px}
+.orow .nx{font-size:14px;color:var(--muted)}
+.orow .nx b{color:var(--ink);font-weight:600}
+.pbar{height:12px;border-radius:999px;border:1.5px solid var(--ink);overflow:hidden;background:var(--soft)}
+.pbar i{display:block;height:100%;background:var(--c);transition:width .6s var(--rise)}
+.qstars{display:flex;gap:4px;margin-top:6px}.qstars svg{width:20px;height:20px}
+.orow.reached h3{text-decoration:line-through;text-decoration-color:var(--path);text-decoration-thickness:2px}
+.otick{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.orow{grid-template-columns:8px minmax(0,1fr)}.orow>div:nth-child(3),.orow>.otick{grid-column:2}}
+.addg{background:var(--panel);border-radius:16px;padding:20px;margin:26px 0 0}
+.addg .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.addg .qq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.addg .two,.addg .qq{grid-template-columns:minmax(0,1fr)}}
+.addg select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+.addg .msg{font-weight:600;margin-left:10px}
+.mine{font-family:var(--label);font-size:11px;border:1px solid currentColor;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+
+/* runway to 2027 (December prep) */
+#runway .rhead h1{margin-bottom:8px}#runway .rmode{display:flex;justify-content:flex-start;margin:0 0 16px}#runway .runway .path{animation:none;stroke-dashoffset:0}
+#runway .seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+#runway .seg button{border:0;background:none;padding:8px 14px;min-height:44px;font-weight:600}
+#runway .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#runway h1 .y{font-family:var(--disp);font-weight:700}
+#runway .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+@media(max-width:820px){#runway .hero{grid-template-columns:minmax(0,1fr)}}
+#runway .count{background:var(--panel);border-radius:16px;padding:18px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+#runway .count .n{font-size:44px;font-weight:700;line-height:1}
+#runway .count .l{font-family:var(--label);font-size:12px}
+#runway .prog{flex:1 1 180px}
+#runway .meter{height:16px;border-radius:999px;background:var(--bg);overflow:hidden;border:1.5px solid var(--ink)}
+#runway .meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .6s var(--rise)}
+#runway .runway{position:relative;margin:6px 0 26px}
+#runway .runway svg{width:100%;height:120px;display:block}
+#runway .runway .path{fill:none;stroke:var(--path);stroke-width:2.5;stroke-dasharray:6 7}
+#runway .runway .done{fill:none;stroke:var(--sun);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .8s var(--rise)}
+#runway .node{cursor:pointer}
+#runway .node circle{fill:var(--bg);stroke:var(--ink);stroke-width:2;transition:fill .3s}
+#runway .node.full circle{fill:var(--sun)}
+#runway .node.sel circle{stroke:var(--link);stroke-width:4}
+#runway .node text{fill:var(--ink);font-family:var(--label);font-size:12px;text-anchor:middle}
+#runway .node .big{font-family:var(--body);font-weight:700;font-size:15px}
+#runway .star{fill:var(--path);transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.35) rotate(20deg)}}
+#runway .plane{offset-rotate:auto;animation:fly 9s linear infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){#runway *{animation:none!important;transition:none!important}}
+#runway .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+#runway .day{background:var(--soft);border-radius:16px;padding:18px;border-top:8px solid var(--c,var(--ink));animation:rrise .5s var(--rise) both;scroll-margin-top:90px}
+#runway .day.sel{box-shadow:0 0 0 3px var(--link)}
+@keyframes rrise{from{opacity:0;transform:translateY(14px)}}
+#runway .dhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+#runway .dhead .mono{padding:2px 9px;border:1.5px solid var(--ink);border-radius:999px}
+#runway .theme{font-size:15px;margin:2px 0 8px;color:var(--muted)}
+#runway ul.ticks{list-style:none;margin:0;padding:0}
+#runway ul.ticks li{padding:8px 0;border-top:1px solid var(--line);animation:rrise .4s var(--rise) both}
+#runway ul.ticks li:first-child{border-top:0}
+#runway label.row{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+#runway .rtick{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:50%;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+#runway .rtick:checked{background:var(--sun);border-color:#1C1A17}
+#runway .rtick:checked::after{content:"";width:12px;height:12px;background:#1C1A17;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:rpop .45s var(--pop)}
+@keyframes rpop{from{transform:scale(0)}}
+#runway .rtick:checked+.tx .t{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+#runway .tx{flex:1}
+#runway .tx small{display:block;color:var(--muted);font-size:14px}
+#runway .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--label);font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid currentColor;margin-left:4px;vertical-align:2px}
+#runway .sw{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block;background:var(--c)}
+#runway .fixed{font-family:var(--label);font-size:12px;padding:6px 10px;border-radius:10px;background:var(--bg);margin-top:6px;display:flex;gap:8px;align-items:center}
+#runway .fixed::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--path);flex:none}
+#runway.light .opt{display:none}
+#runway .day.goal{--c:var(--sun);background:var(--sun);color:#1C1A17}
+#runway .day.goal .theme,#runway .day.goal .tx small{color:#3d3a33}
+#runway .day.goal .rtick{background:#fff;border-color:#1C1A17}
+#runway .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+@media(max-width:860px){#runway .two{grid-template-columns:minmax(0,1fr)}}
+#runway .box{background:var(--panel);border-radius:16px;padding:20px}
+#runway .pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#runway .pick button{border:2px solid var(--ink);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;text-align:left;transition:transform .2s var(--pop)}
+#runway .pick button[aria-pressed=true]{background:var(--sun);color:#1C1A17;border-color:#1C1A17;transform:scale(1.04)}
+#runway .pick button small{display:block;font-weight:400;font-size:13px}
+#runway textarea{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:64px;resize:vertical}
+#runway textarea:focus{border-color:var(--link);outline:none}
+#runway .flabel{display:block;font-size:15px;font-weight:600;margin:12px 0 4px}
+#runway .save{font-family:var(--label);font-size:12px;color:var(--muted);min-height:18px}
+#runway .moves{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:13px;padding:6px 10px;border-left:3px solid var(--path);background:var(--bg);border-radius:0 8px 8px 0}
+#runway .moves b{font-weight:600}
+#runway .day.goal .moves{background:rgba(255,255,255,.55)}
+#runway .chip{min-height:0;flex:initial}
+footer{border-top:2px solid var(--ink);padding:18px 0 30px;font-size:14px}
+.bk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 0}.bk .btn{cursor:pointer;font-size:14px}
+section.still .dot,section.still .card,section.still .row-rise,section.still .blk{animation:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.path{stroke-dashoffset:0}}
+
+.cal{margin-top:16px;background:var(--bg);border-radius:14px;padding:14px}
+.cal h4{margin:0 0 8px;font-family:var(--label);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mgrid .dh{font-family:var(--label);font-size:11px;text-align:center;color:var(--muted);padding-bottom:2px}
+.mgrid .dc{min-height:44px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font:700 12px var(--label);display:flex;flex-direction:column;align-items:stretch;padding:4px 3px;gap:3px;animation:pop .45s var(--pop) both;cursor:pointer}
+.mgrid .dc span.n{text-align:center}
+.mgrid .dc .dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.mgrid .dc .dots i{width:7px;height:7px;border-radius:50%;background:var(--c);display:block}
+.mgrid .dc .bars{display:flex;flex-direction:column;gap:2px}
+.mgrid .dc .bars i{height:4px;border-radius:2px;background:var(--c);display:block;transform-origin:left;animation:grow .6s var(--rise) both}
+.mgrid .dc.today{box-shadow:inset 0 0 0 2px var(--link)}
+.mgrid .dc[aria-pressed=true]{background:var(--sun);color:#1C1A17}
+.mgrid .dc.empty{opacity:.55}
+.clist{list-style:none;margin:10px 0 0;padding:0}
+.clist li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);animation:rise .4s var(--rise) both}
+.clist .when{font-family:var(--label);font-size:12px}
+.clist .k{font-family:var(--label);font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;margin-left:6px;white-space:nowrap}
+.clist .k i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+.clist .k b{font-weight:400;border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:2px}
+.clist li.auto .t{color:var(--muted)}
+.cform{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:8px}
+.cform input,.cform select{min-height:44px}
+.cnd li{grid-template-columns:minmax(0,1fr) auto auto}
+.cnd small{display:block;color:var(--muted)}
+.cnd input[type=date]{min-height:40px}
+.ydots{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.ydots i{width:6px;height:6px;border-radius:50%;background:var(--c);display:block}
+.ydots em{font:11px var(--label);font-style:normal}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#front" aria-label="Zlanner, this month">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="7" fill="#FFD84C" stroke="#1C1A17" stroke-width="1.5"/><circle cx="31" cy="11" r="2.5" fill="currentColor"/></svg>
+    <span><b>Zlanner</b> 2027 life plan</span>
+  </a>
+  <span class="save" id="save" aria-live="polite">Loading your ticks</span>
+  <button class="edit" id="edit" type="button" aria-pressed="false">Edit plan</button>
+</div>
+<div class="wrap"><nav class="tabs" aria-label="Sections">
+  <a href="#front">This month</a><a href="#runway">Runway</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#year">Year</a><a href="#week">Week</a><a href="#review">Review</a><a href="#skills">Zyllabus</a>
+</nav></div></header>
+
+<main class="wrap">
+<section data-v="front">
+  <div class="front">
+    <div class="wheel" id="wheel" aria-label="Year wheel"></div>
+    <div>
+      <h1 id="fronttitle">Your year, one month at a time</h1>
+      <p class="lede">Every 2027 goal has four quarterly milestones, a first step and a step each month. Finished milestones light up on the wheel and join into your constellation.</p>
+      <div class="panel" id="monthpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section data-v="runway" id="runway">
+  <div class="hero rhead">
+    <div>
+      <h1>Runway to <span class="y">2027</span></h1>
+      <p class="lede">The last days of December, set up so January 10, the day your life plan's first steps begin, starts clean. About an hour a day.</p>
+    </div>
+    <div class="count" aria-live="polite">
+      <div><div class="n" id="days">0</div><div class="l">days to 2027</div></div>
+      <div class="prog"><div class="mono" id="progtext">0 of 0 done</div><div class="meter"><i id="bar"></i></div></div>
+    </div>
+  </div>
+
+  <div class="rmode"><div class="seg" role="group" aria-label="How much to show">
+    <button type="button" data-mode="all" aria-pressed="true">Everything</button>
+    <button type="button" data-mode="light" aria-pressed="false">Must-dos only</button>
+  </div></div>
+  <div class="runway" aria-label="Runway from December 30 to January 10">
+    <svg id="path" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img"></svg>
+  </div>
+
+  <div class="days" id="daylist"></div>
+
+  <div class="two">
+    <section class="box" aria-labelledby="hsh">
+      <h2 id="hsh">Head start, if you want one</h2>
+      <p class="muted" style="margin:6px 0 0">January steps that take five minutes. Tap one to move it onto New Year's Eve; tap again to leave it in January.</p>
+      <div class="pick" id="pick"></div>
+    </section>
+    <section class="box" aria-labelledby="rvh">
+      <h2 id="rvh">Close out 2026</h2>
+      <p class="muted" style="margin:6px 0 0">Your monthly review's questions, once, for the whole year. Answers stay on this device.</p>
+      <div id="review"></div>
+      <div class="save" id="saved"></div>
+    </section>
+  </div>
+  <footer>Every card names the 2027 goal it sets up and the year-end outcome it moves, so nothing here is busywork. The course load stays optional and is not counted.</footer>
+</section>
+
+<section data-v="goals">
+  <h1>Goals and milestones</h1>
+  <p class="lede">Each goal reads like a course: what it ends as, a first step, four checkpoints you can see, and a step for every month. These are the required part of your year. Your course load stays optional and separate.</p>
+  <p><a class="btn ghost" href="#outcomes" data-goadd="1">Add a goal of your own</a></p>
+  <div id="goallist"></div>
+</section>
+
+<section data-v="outcomes">
+  <h1>Outcomes, from 2027 to 2031</h1>
+  <p class="lede">Zlanner plans the future backward from what you want to be true. Each goal ends in an outcome; four milestones and a step every month get you there; the review checks you're on course. Tick an outcome when it's real.</p>
+  <div id="outcomes"></div>
+</section>
+
+<section data-v="year">
+  <h1>The year at a glance</h1>
+  <p class="lede">Each dot is that month's step. Stars are quarterly milestones. Tap any one to mark it done.</p>
+  <div class="scroll"><div class="grid" id="yeargrid"></div></div>
+  <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp; Optional Zyllabus dates: first journal Feb 28, mugs and ashtrays May 31, e-ink wall and floral design Aug 31, wedding sign Sep 30, portfolio Dec 15. Tap a month’s calendar dots to open that month.</p>
+</section>
+
+<section data-v="week">
+  <h1>Your weekly rhythm</h1>
+  <p class="lede">Your life plan blocks are the required week. Your course load is optional leisure learning: it shows dashed, counts toward nothing, and you can drop it onto any day you choose. Move any block to the day that fits your real week.</p>
+  <div class="budget">
+    <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
+    <input type="range" id="hours" min="0" max="40" step="1" value="0">
+    <div style="flex-basis:100%"></div>
+    <div class="meter" id="meter"><i style="width:0"></i></div>
+    <span id="loadtext"></span>
+  </div>
+  <div class="week" id="weekgrid"></div>
+  <div class="monthly"><h2>Once a month</h2><div class="week" id="monthgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
+</section>
+
+<section data-v="review">
+  <h1>Monthly review</h1>
+  <p class="lede">45 minutes on the last Sunday of each month. Mark each goal, answer three questions, and change next month's steps where you need to.</p>
+  <div class="chips" id="rchips" role="group" aria-label="Month"></div>
+  <div class="rv">
+    <div id="rgoals"></div>
+    <div class="panel" id="rqs"></div>
+  </div>
+</section>
+
+<section data-v="skills">
+  <h1>Zyllabus, your course load, is optional</h1>
+  <p class="lede">Your course load turns your pleasures into learning, at your own pace. It isn't part of the required plan: its hours don't count toward your week, and you choose when it fits. Its dates show faintly on the wheel and the year view only so you can see them beside your goals.</p>
+  <a class="btn" href="https://marrioncruz.github.io/zyllabus/#front">Open Zyllabus, your course load</a>
+  <div class="map" id="skillmap"></div>
+</section>
+</main>
+<footer><div class="wrap muted">Milestones and steps are a first draft for you to change. Turn on Edit plan to rewrite any line; your words save here. This public page holds no personal details: your plan, dates, ticks and words load from your private file and live in this browser only.<p class="bk"> <button class="btn ghost" type="button" id="bkSave">Back up my planner</button> <label class="btn ghost">Load a backup<input type="file" id="bkLoad" accept="application/json,.json" hidden></label> <label class="btn ghost">Load my private file<input type="file" id="calLoad" accept="application/json,.json" hidden></label> <span id="bkMsg" role="status"></span></p></div></footer>
+
+<script>
+{
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=MONTHS.map(m=>m.slice(0,3));
+const QDUE=['Mar 31','Jun 30','Sep 30','Dec 31'];
+const REVIEW=['Sun, Jan 31','Sun, Feb 28','Sat, Mar 27 (Easter is the 28th)','Sun, Apr 25','Sun, May 30','Sun, Jun 27','Sun, Jul 25','Sun, Aug 29','Sun, Sep 26','Sun, Oct 31','Sun, Nov 28','Sun, Dec 26'];
+const AREAS=[
+ {id:'car',code:'CAR 201',name:'Career',c:'var(--car)'},
+ {id:'mny',code:'MNY 110',name:'Money and income',c:'var(--mny)'},
+ {id:'hom',code:'HOM 120',name:'Home and love',c:'var(--hom)'},
+ {id:'hlt',code:'HLT 130',name:'Health',c:'var(--hlt)'},
+ {id:'com',code:'COM 140',name:'Community',c:'var(--com)'},
+ {id:'fth',code:'FTH 150',name:'Faith',c:'var(--fth)'},
+ {id:'cre',code:'CRE 160',name:'Creative',c:'var(--cre)'},
+ {id:'skl',code:'Optional',name:'Zyllabus (optional)',c:'var(--skl)'}
+];
+const PLAN=(()=>{try{const p=JSON.parse(localStorage.getItem('zl27-plan')||'null');return p&&Array.isArray(p.G)&&p.G.length?p:null}catch(e){return null}})();
+/* The public copy holds no personal goals. Your own plan loads from your private file and stays in this browser. */
+function sampleG(){const F={car:'A next step in your work',mny:'A money habit you keep',hom:'A home that works for you',hlt:'A health habit you keep',com:'Time with your people',fth:'A faith or reflection practice',cre:'A finished creative project'};
+ return Object.keys(F).map(a=>({id:'s'+a,a,t:F[a],why:'A sample goal. Load your private file to see your own plan.',h:[.5,.5,.5,.5],f:['Write the first step for this goal','Jan 10'],q:[['First quarter milestone','Set it at your first review'],['Second quarter milestone',''],['Third quarter milestone',''],['Year-end outcome','']],m:MONTHS.map(x=>x+' step')}))}
+const G=PLAN?PLAN.G:sampleG();
+const SKL=[['JRN 110','Leather-bound modular journals','Jan to Dec · first journal Feb 28'],['ZAP 210','My Z apps: Zyllabus, Zlanner, busineZz','Jul to Dec'],['COD 101','Learn to code by making things you use','Jan to Dec'],['HW 120','Computers from scratch, to an e-ink wall','Mar to Dec · wall display hung Aug 31'],['CRF 130','Studio crafts: linocut, pottery, stained glass','Jan to Dec · mugs and ashtrays May 31 · wedding sign packed Sep 30'],['FLR 140','Floral design for the wedding','Apr to Nov · florals approved Aug 31'],['UXD 160','Web and UX design: Figma and Google\u2019s tools','Jan to Oct'],['DSN 150','Graphic design: foundations to portfolio','Jan to Dec · portfolio live Dec 15'],['BRD 170','Brand building: remake Studio Constellation','Jan to Dec · brand case study Dec 15']];
+const SKD=[[1,58],[4,150],[7,242],[7,242],[8,272],[11,348]];
+const BLOCKS=PLAN&&Array.isArray(PLAN.BLOCKS)?PLAN.BLOCKS:[
+ {id:'chk',l:'Weekly check-in',n:'20 minutes: what moved, what is stuck, next week\'s steps',a:'car',h:.33,d:6,c:'var(--sun)'},
+ {id:'cl1',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:0,opt:true},
+ {id:'cl2',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:3,d:2,opt:true},
+ {id:'cl3',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:4,opt:true},
+ {id:'cl4',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:3,d:5,opt:true},
+ {id:'cl5',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:6,opt:true}
+];
+const MBLOCKS=PLAN&&Array.isArray(PLAN.MBLOCKS)?PLAN.MBLOCKS:[{id:'rev',l:'Monthly review',n:'Last Sunday, 45 minutes',a:'skl',h:.75}];
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Every day'];
+const DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const area=id=>AREAS.find(a=>a.id===id);
+const S={};
+let db=null,live=false,curM=0,revM=0;
+const now=new Date();
+if(now.getFullYear()===2027)curM=now.getMonth();else if(now.getFullYear()>2027)curM=11;
+revM=curM;
+
+/* storage */
+const LS='lp27';
+function lsLoad(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function put(id,val){
+  S[id]=val;
+  if(live&&db){db.doc('lp/'+id).set(val).then(()=>status('Saved')).catch(()=>{status('Not saved, try again');});}
+  else{lsSave();status('Saved on this device');}
+}
+function status(t){const e=$('#save');if(e)e.textContent=t}
+const done=k=>!!(S['p-'+k]&&S['p-'+k].done);
+const txt=(k,d)=>(S['e-'+k]&&typeof S['e-'+k].text==='string'&&S['e-'+k].text.trim())?S['e-'+k].text:d;
+const hrs=g=>g.h[Math.floor(curM/3)];
+
+/* shared bits */
+function tick(k,label,sub,ek){
+  return `<label class="row"><input class="tick" type="checkbox" data-k="${k}" ${done(k)?'checked':''} aria-label="Done: ${esc(label)}"><span class="tx"><span class="t" ${ek?`data-e="${ek}"`:''}>${esc(label)}</span>${sub?`<small>${sub}</small>`:''}</span></label>`;
+}
+const star=(on,c)=>`<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6Z" fill="${on?'#FFD84C':'none'}" stroke="currentColor" stroke-width="1.6"/></svg>`;
+
+/* wheel */
+function wheel(){
+  const C=320,r0=96,st=24,el=$('#wheel');
+  const ang=t=>(20+t*320)*Math.PI/180;
+  const P=(r,t)=>[C+r*Math.sin(ang(t)),C-r*Math.cos(ang(t))];
+  let s=`<svg viewBox="0 0 640 640" role="img" aria-label="Year wheel: rings for each life area, months around the edge, stars for milestones">`;
+  s+=`<g class="orbit"><circle cx="320" cy="320" r="314" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="2 9"/><circle cx="320" cy="6" r="4" fill="var(--path)"/></g>`;
+  for(let i=0;i<=12;i++){const [x1,y1]=P(r0-14,i/12),[x2,y2]=P(r0+st*7+12,i/12);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--line)" stroke-width="${i%3?1:2}"/>`}
+  AREAS.forEach((a,i)=>{
+    const r=r0+i*st,[sx,sy]=P(r,0),[ex,ey]=P(r,1);
+    s+=`<path d="M${sx} ${sy}A${r} ${r} 0 1 1 ${ex} ${ey}" fill="none" stroke="currentColor" stroke-opacity=".28"/>`;
+    s+=`<text x="320" y="${C-r+4}" text-anchor="middle" font-family="Space Mono" font-size="10.5" font-weight="700">${a.id==='skl'?'OPT':esc(a.id.toUpperCase())}</text>`;
+  });
+  let k=0;const pts=[];
+  AREAS.forEach((a,i)=>{
+    if(a.id==='skl')return;
+    const r=r0+i*st,gs=G.filter(g=>g.a===a.id);
+    for(let m=0;m<12;m++){
+      const n=gs.filter(g=>done('m-'+g.id+'-'+m)).length,f=n/gs.length,[x,y]=P(r,(m+.5)/12);
+      s+=`<circle class="dot" style="animation-delay:${(k++%40)*25}ms" cx="${x}" cy="${y}" r="${3+f*3}" fill="${f?a.c:'var(--bg)'}" fill-opacity="${f?.4+f*.6:1}" stroke="currentColor" stroke-width="1.2"><title>${esc(a.name)}, ${MONTHS[m]}: ${n} of ${gs.length} steps done</title></circle>`;
+    }
+    gs.forEach((g,j)=>{for(let q=0;q<4;q++){
+      const t=(q+1)/4+(j-(gs.length-1)/2)*.011,[x,y]=P(r,Math.min(t,1.012)),on=done('q-'+g.id+'-'+q);
+      if(on)pts.push([t,r,x,y]);
+      s+=`<g class="dot" style="animation-delay:${600+(k++%40)*25}ms" transform="translate(${x} ${y})"><path d="M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="${on?'#FFD84C':'var(--bg)'}" stroke="currentColor" stroke-width="1.4"/><title>${esc(g.t)}, Q${q+1}: ${esc(txt('q-'+g.id+'-'+q,g.q[q][0]))}${on?' (done)':''}</title></g>`;
+    }});
+  });
+  const sr=r0+7*st;
+  SKD.forEach(([m,d])=>{const [x,y]=P(sr,d/365);s+=`<rect class="dot" x="${x-4}" y="${y-4}" width="8" height="8" fill="none" stroke="currentColor" stroke-dasharray="2 2" transform="rotate(45 ${x} ${y})"><title>Optional Zyllabus date</title></rect>`});
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(pts.length>1){
+    let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][2]-pts[i-1][2],pts[i][3]-pts[i-1][3]);
+    s+=`<polyline class="path" style="--len:${len.toFixed(0)}" points="${pts.map(p=>p[2].toFixed(1)+','+p[3].toFixed(1)).join(' ')}" fill="none" stroke="var(--path)" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
+  MS.forEach((m,i)=>{const [x,y]=P(r0+st*7+30,(i+.5)/12);s+=`<g class="mlab${i===curM?' sel':''}" data-m="${i}" role="button" tabindex="0" aria-label="Show ${MONTHS[i]}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="Space Mono" font-size="13">${m}</text></g>`});
+  const t=now.getFullYear()===2027?((now-new Date(2027,0,1))/(365*864e5)):(now.getFullYear()>2027?1:(curM+.02)/12);
+  const [px,py]=P(r0+st*7+10,t),[qx,qy]=P(58,t);
+  s+=`<line x1="${qx}" y1="${qy}" x2="${px}" y2="${py}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/><circle class="dot" cx="${px}" cy="${py}" r="9" fill="#FFD84C" stroke="#1C1A17" stroke-width="1.6"/>`;
+  const msDone=G.reduce((n,g)=>n+[0,1,2,3].filter(q=>done('q-'+g.id+'-'+q)).length,0);
+  s+=`<text x="320" y="322" text-anchor="middle" font-family="Grenze Gotisch" font-size="64">2027</text><text x="320" y="348" text-anchor="middle" font-family="Space Mono" font-size="12">${msDone} of ${G.length*4} milestones</text></svg>`;
+  el.innerHTML=s;
+}
+
+/* this month */
+function monthPanel(){
+  const m=curM,el=$('#monthpanel');
+  const all=G.map(g=>'m-'+g.id+'-'+m),nd=all.filter(done).length;
+  let h=`<div class="month-head"><button class="icon" data-mv="-1" aria-label="Previous month" ${m===0?'disabled':''}>&#8592;</button><h2>${MONTHS[m]} 2027</h2><button class="icon" data-mv="1" aria-label="Next month" ${m===11?'disabled':''}>&#8594;</button></div>`;
+  if(!PLAN)h+=`<div class="first"><b>This is the public copy of Zlanner.</b><br>It shows sample goals only. Your own plan and dates stay private: use <b>Load my private file</b> at the bottom of the page, once on each device.</div>`;
+  if(now.getFullYear()<2027&&m===0)h+=`<p class="mono" style="margin:0">Starts Friday, January 1</p><div class="first"><b>Runway to 2027</b><br>Dec 30 to Jan 10: the small things that make day one clean. <a href="#runway" style="color:#1C1A17;font-weight:700">Open the runway</a></div>`;
+  h+=`<div class="stats"><div class="stat"><b>${nd} of ${all.length}</b><span>steps done this month</span></div><div class="stat"><b>${G.reduce((n,g)=>n+hrs(g),0).toFixed(1)} h</b><span>a week of required life plan steps</span></div><div class="stat"><b>${G.filter(g=>done('o-'+g.id)).length} of ${G.length}</b><span><a href="#outcomes">outcomes reached</a></span></div></div>`;
+  if(m===0){h+=`<div class="first"><h3>First steps, small enough to start this week</h3><ul class="ticks">${G.map(g=>`<li>${tick('f-'+g.id,txt('f-'+g.id,g.f[0]),'By '+g.f[1]+' · '+esc(area(g.a).name),'f-'+g.id)}</li>`).join('')}</ul></div>`}
+  AREAS.filter(a=>a.id!=='skl').forEach(a=>{
+    const gs=G.filter(g=>g.a===a.id);
+    h+=`<div class="group"><h4><i class="sw" style="background:${a.c}"></i>${esc(a.name)}</h4><ul class="ticks">${gs.map(g=>`<li>${tick('m-'+g.id+'-'+m,txt('m-'+g.id+'-'+m,g.m[m]),esc(g.t),'m-'+g.id+'-'+m)}</li>`).join('')}</ul></div>`;
+  });
+  if(m%3===2){const q=(m+1)/3-1;h+=`<div class="group"><h4>Milestones due ${QDUE[q]}</h4><ul class="ticks">${G.map(g=>`<li>${tick('q-'+g.id+'-'+q,txt('q-'+g.id+'-'+q,g.q[q][0]),esc(g.t),'q-'+g.id+'-'+q)}</li>`).join('')}</ul></div>`}
+  h+=calHTML(m);
+  h+=`<p style="margin:16px 0 0"><a class="btn" href="#review" data-rv="${m}">Review ${MONTHS[m]} on ${REVIEW[m].split(' (')[0]}</a></p>`;
+  el.innerHTML=h;
+}
+
+/* goals */
+function goals(){
+  let h='';
+  AREAS.forEach(a=>{
+    if(a.id==='skl'){h+=`<div class="area"><div class="area-head"><span class="code">Optional</span><h2>Zyllabus</h2></div><p>Optional and at your own pace. Your nine courses (journals, your Z apps, coding, the e-ink wall, studio crafts, florals, UX, graphic design and your brand) live in <a href="https://marrioncruz.github.io/zyllabus/#front">Zyllabus</a>, outside the required plan.</p></div>`;return}
+    const gs=G.filter(g=>g.a===a.id);
+    h+=`<div class="area"><div class="area-head"><span class="code">${a.code}</span><h2>${esc(a.name)}</h2></div><div class="cards">`;
+    gs.forEach((g,gi)=>{
+      h+=`<article class="card" style="--c:${a.c};animation-delay:${gi*120}ms"><h3 data-e="t-${g.id}">${esc(txt('t-'+g.id,g.t))}</h3><div class="meta"><span>${hrs(g)?hrs(g)+' h a week this quarter':'No plan hours'}</span></div><p style="margin:0 0 6px" data-e="w-${g.id}">${esc(txt('w-'+g.id,g.why))}</p>`;
+      h+=`<div class="first"><ul class="ticks"><li>${tick('f-'+g.id,txt('f-'+g.id,g.f[0]),'First step · by '+g.f[1],'f-'+g.id)}</li></ul></div>`;
+      h+=`<ul class="qs">${g.q.map((q,i)=>`<li>${tick('q-'+g.id+'-'+i,txt('q-'+g.id+'-'+i,q[0]),`<span class="qn">Q${i+1} · ${QDUE[i]}</span><span data-e="c-${g.id}-${i}">${esc(txt('c-'+g.id+'-'+i,q[1]))}</span>`,'q-'+g.id+'-'+i)}</li>`).join('')}</ul>`;
+      h+=`<details><summary>Month by month</summary><ul class="ticks">${g.m.map((s,i)=>`<li>${tick('m-'+g.id+'-'+i,txt('m-'+g.id+'-'+i,s),MONTHS[i],'m-'+g.id+'-'+i)}</li>`).join('')}</ul></details>`;
+      h+=(g.mine?`<p style="margin:10px 0 0"><button class="btn ghost" type="button" data-gdel="${g.id}">Remove this goal</button></p>`:'');
+      h+=`<label class="flabel" for="n-${g.id}">Your notes</label><textarea id="n-${g.id}" data-n="n-${g.id}" placeholder="What you learned, what changed">${esc(S['n-'+g.id]?.text||'')}</textarea></article>`;
+    });
+    h+=`</div></div>`;
+  });
+  $('#goallist').innerHTML=h;
+}
+
+/* year */
+function year(){
+  let h=`<div class="hd name">Goal</div>${MS.map((m,i)=>`<div class="hd${i%3===2?' qe':''}">${m}</div>`).join('')}`;
+  G.forEach((g,gi)=>{
+    const a=area(g.a);
+    h+=`<div class="name row-rise" style="animation-delay:${gi*40}ms"><i class="sw" style="background:${a.c}"></i>${esc(txt('t-'+g.id,g.t))}</div>`;
+    for(let m=0;m<12;m++){
+      const k='m-'+g.id+'-'+m;
+      h+=`<div class="${m%3===2?'qe':''}" style="gap:4px"><button class="cell${done(k)?' on':''}" style="--c:${a.c}" data-tg="${k}" aria-pressed="${done(k)}" title="${MONTHS[m]}: ${esc(txt(k,g.m[m]))}" aria-label="${MONTHS[m]} step: ${esc(txt(k,g.m[m]))}"></button>`;
+      if(m%3===2){const q=(m+1)/3-1,qk='q-'+g.id+'-'+q;h+=`<button class="cell star" data-tg="${qk}" aria-pressed="${done(qk)}" title="Q${q+1}: ${esc(txt(qk,g.q[q][0]))}" aria-label="Q${q+1} milestone: ${esc(txt(qk,g.q[q][0]))}">${star(done(qk))}</button>`}
+      h+=`</div>`;
+    }
+  });
+  h+=`<div class="name"><i class="sw" style="background:var(--skl)"></i>Zyllabus dates (optional)</div>`;
+  for(let m=0;m<12;m++){h+=`<div class="${m%3===2?'qe':''}">${SKD.filter(d=>d[0]-1===m).map(()=>'<span class="dia" style="margin:2px"></span>').join('')}</div>`}
+  h+=`<div class="name"><i class="sw" style="background:var(--link)"></i>Your calendar dates</div>`;
+  for(let m=0;m<12;m++){const it=calMonth(m).filter(x=>!x.auto);h+=`<div class="${m%3===2?'qe':''}"><a class="ydots" href="#front" data-ym="${m}" title="${esc(it.map(x=>fmtD(x.s)+' '+x.t).join(' · '))}" aria-label="${MONTHS[m]}: ${it.length} dates. Open the month">${it.slice(0,6).map(x=>`<i style="--c:${ckind(x.k)[2]}"></i>`).join('')}${it.length>6?`<em>+${it.length-6}</em>`:''}</a></div>`}
+  $('#yeargrid').innerHTML=h;
+}
+
+/* week */
+const bday=b=>(S['w-'+b.id]&&Number.isInteger(S['w-'+b.id].d))?S['w-'+b.id].d:b.d;
+function week(){
+  const tot=[0,0,0,0,0,0,0];
+  BLOCKS.filter(b=>!b.opt).forEach(b=>{const d=bday(b);if(d===7)for(let i=0;i<7;i++)tot[i]+=b.h/7;else tot[d]+=b.h});
+  let h='';
+  DAYN.forEach((dn,i)=>{
+    const bs=BLOCKS.filter(b=>bday(b)===i||bday(b)===7);
+    h+=`<div class="day"><h3>${dn}<span>${tot[i].toFixed(1)} h required</span></h3>${bs.filter(b=>!b.opt).map((b,j)=>blk(b,j,bday(b)===7)).join('')}${bs.filter(b=>b.opt).map((b,j)=>blk(b,j+5,false)).join('')}</div>`;
+  });
+  $('#weekgrid').innerHTML=h;
+  $('#monthgrid').innerHTML=MBLOCKS.map((b,j)=>`<div class="blk" style="--c:${area(b.a).c};animation-delay:${j*60}ms"><b>${esc(b.l)}</b>${esc(b.n)}${b.h?` · ${b.h} h`:''}</div>`).join('');
+  const weekly=BLOCKS.filter(b=>!b.opt).reduce((n,b)=>n+b.h,0)+MBLOCKS.reduce((n,b)=>n+b.h,0)/4.3;
+  const cl=BLOCKS.filter(b=>b.opt).reduce((n,b)=>n+b.h,0);
+  const budget=S.pref&&S.pref.hours||0;
+  $('#hours').value=budget;$('#hoursout').textContent=budget?budget+' h':'not set';
+  const m=$('#meter');m.classList.toggle('over',!!budget&&weekly>budget);
+  m.firstElementChild.style.width=budget?Math.min(100,weekly/budget*100)+'%':'0';
+  $('#loadtext').textContent=`Required: about ${weekly.toFixed(1)} h a week of life plan steps. `+(budget?(weekly>budget?`That is ${(weekly-budget).toFixed(1)} h over your budget. Move a goal step to a later quarter at your next review.`:`That fits, with ${(budget-weekly).toFixed(1)} h to spare for the optional course load or rest.`):'Set your hours to see if it fits.')+` The course load (up to ${cl} h) is optional and not counted.`;
+}
+function blk(b,j,daily){
+  return `<div class="blk${b.opt?' opt':''}" style="--c:${b.c||area(b.a).c};animation-delay:${j*50}ms"><b>${esc(b.l)}${b.opt?'<span class="tag">Optional</span>':''}</b>${esc(b.n)} · ${daily?'10 min':b.h+' h'}<select data-w="${b.id}" aria-label="Day for ${esc(b.l)}">${DAYS.map((d,i)=>`<option value="${i}" ${bday(b)===i?'selected':''}>${d}</option>`).join('')}</select></div>`;
+}
+
+/* review */
+const SEG=[['on','On track'],['behind','Behind'],['stuck','Stuck'],['done','Done']];
+function review(){
+  const m=revM;
+  $('#rchips').innerHTML=MS.map((x,i)=>`<button class="chip" data-rm="${i}" aria-pressed="${i===m}">${x}</button>`).join('');
+  const cnt={on:0,behind:0,stuck:0,done:0};
+  G.forEach(g=>{const s=S['r-'+m+'-'+g.id]?.s;if(cnt[s]!==undefined)cnt[s]++});
+  let h=`<h2>${MONTHS[m]} review · ${REVIEW[m]}</h2>`;
+  const col={on:'var(--sun)',behind:'#ffe9a8',stuck:'var(--path)',done:'var(--hom)'};
+  const n=Object.values(cnt).reduce((a,b)=>a+b,0);
+  h+=`<div class="sumbar" aria-hidden="true">${n?SEG.map(([k])=>`<i style="width:${cnt[k]/G.length*100}%;background:${col[k]}"></i>`).join(''):''}</div><p class="mono muted" style="margin:0 0 6px">${n} of ${G.length} goals marked${n?': '+SEG.filter(([k])=>cnt[k]).map(([k,l])=>cnt[k]+' '+l.toLowerCase()).join(', '):''}</p>`;
+  G.forEach(g=>{
+    const s=S['r-'+m+'-'+g.id]?.s,k='m-'+g.id+'-'+m;
+    h+=`<div class="rrow"><h3><i class="sw" style="background:${area(g.a).c}"></i> ${esc(txt('t-'+g.id,g.t))}</h3><ul class="ticks"><li>${tick(k,txt(k,g.m[m]),'This month\'s step',k)}</li>${m%3===2?`<li>${tick('q-'+g.id+'-'+((m+1)/3-1),txt('q-'+g.id+'-'+((m+1)/3-1),g.q[(m+1)/3-1][0]),'Milestone due '+QDUE[(m+1)/3-1],'q-'+g.id+'-'+((m+1)/3-1))}</li>`:''}${m<11?`<li class="muted" style="font-size:14px">Next month: <span data-e="m-${g.id}-${m+1}">${esc(txt('m-'+g.id+'-'+(m+1),g.m[m+1]))}</span></li>`:''}</ul>`;
+    h+=`<div class="seg" role="group" aria-label="Status for ${esc(g.t)}">${SEG.map(([v,l])=>`<button data-s="${v}" data-r="${m}-${g.id}" aria-pressed="${s===v}">${l}</button>`).join('')}</div>`;
+    h+=`<input type="text" id="rn-${m}-${g.id}" data-rn="${m}-${g.id}" placeholder="One line on why" value="${esc(S['r-'+m+'-'+g.id]?.note||'')}" aria-label="Note for ${esc(g.t)}"></div>`;
+  });
+  $('#rgoals').innerHTML=h;
+  const qs=[['moved','What moved this month?'],['stuck','What is stuck, and why?'],['change','What changes next month?']];
+  if(m%3===2)qs.push(['reset','Quarter check: keep, cut or change a goal on purpose']);
+  const R=S['rq-'+m]||{};
+  $('#rqs').innerHTML=`<h3>Three questions</h3><p class="muted" style="margin:0 0 4px;font-size:14px">Change next month's steps right on the left: turn on Edit plan and rewrite the line.</p>`+qs.map(([k,l])=>`<label class="flabel" for="rq-${m}-${k}">${l}</label><textarea id="rq-${m}-${k}" data-rq="${m}" data-f="${k}">${esc(R[k]||'')}</textarea>`).join('');
+}
+
+/* skills */
+function skills(){$('#skillmap').innerHTML=SKL.map(s=>`<div><b>${esc(s[0])}</b><h3>${esc(s[1])}</h3><span class="muted">${esc(s[2])}</span></div>`).join('')}
+
+
+/* outcomes: goals planned backward from what you want true, 2027 to 2031 */
+const BASEN=G.length;
+const HZ=PLAN&&Array.isArray(PLAN.HZ)?PLAN.HZ:[];
+function syncCustom(){
+  G.length=BASEN;
+  Object.keys(S).filter(k=>k.startsWith('cg-')&&S[k]&&!S[k].gone&&S[k].t).sort((x,y)=>(S[x].at||0)-(S[y].at||0)).forEach(k=>{const v=S[k];G.push({id:k.slice(3),a:v.a,t:v.t,why:v.why||'',h:[0,0,0,0],f:v.f,q:v.q,m:v.m,mine:true})});
+}
+function gProg(g){const ks=['f-'+g.id,...g.q.map((_,i)=>'q-'+g.id+'-'+i),...g.m.map((_,i)=>'m-'+g.id+'-'+i)];return [ks.filter(done).length,ks.length]}
+function nextStep(g){
+  if(!done('f-'+g.id))return ['First step',txt('f-'+g.id,g.f[0])];
+  for(let i=curM;i<12;i++){const k='m-'+g.id+'-'+i;if(!done(k))return [MONTHS[i],txt(k,g.m[i])]}
+  for(let q=0;q<4;q++){const k='q-'+g.id+'-'+q;if(!done(k))return ['Milestone Q'+(q+1),txt(k,g.q[q][0])]}
+  return null;
+}
+function lastStatus(g){for(let m=11;m>=0;m--){const s=S['r-'+m+'-'+g.id]?.s;if(s)return [m,s]}return null}
+function outcomes(){
+  const reached=G.filter(g=>done('o-'+g.id)).length,ms=G.reduce((n,g)=>n+g.q.filter((_,i)=>done('q-'+g.id+'-'+i)).length,0);
+  const st=G.reduce((n,g)=>n+g.m.filter((_,i)=>done('m-'+g.id+'-'+i)).length,0);
+  let h=`<div class="ostats"><div class="stat"><b>${reached} of ${G.length}</b><span>2027 outcomes reached</span></div><div class="stat"><b>${ms} of ${G.length*4}</b><span>milestones done</span></div><div class="stat"><b>${st} of ${G.length*12}</b><span>monthly steps done</span></div></div>`;
+  const mine=S['hz-list']?.items||[];
+  const col=(y,lab)=>{const list=[...HZ.filter(x=>x.y===y),...mine.filter(x=>x.y===y)];
+    return `<div><div class="yr"><b>${y}</b><span>${lab}</span><i></i></div><ul class="ticks">${list.map((x,i)=>`<li style="animation-delay:${i*80}ms">${tick('h-'+x.id,txt('h-'+x.id,x.t),x.from&&x.from.length?`<span class="from">${x.from.map(id=>{const g=G.find(z=>z.id===id);return g?`<span>from ${esc(txt('t-'+g.id,g.t))}</span>`:''}).join('')}</span>`:'','h-'+x.id)}${x.mine?`<button class="x" data-hzdel="${x.id}" aria-label="Remove this line">&times;</button>`:''}</li>`).join('')}</ul><div class="add"><input type="text" data-hzin="${y}" placeholder="Add a ${y} outcome" aria-label="Add a ${y} outcome"><button class="btn ghost" data-hzadd="${y}">Add</button></div></div>`};
+  h+=`<h2>The road ahead</h2><div class="hz"><div><div class="yr"><b>2027</b><span>this year</span><i></i></div><p>${G.length} outcomes, each with milestones and monthly steps below. ${reached} reached so far.</p><p class="mono muted">2029 and 2031 are your words from your goals. Money, health and family lines stay off this page because the site is public; add what you want here and it stays in this browser.</p></div>${col(2029,'in three years')}${col(2031,'in five years')}</div>`;
+  h+=`<h2>Every 2027 outcome, and your next step</h2>`;
+  AREAS.filter(a=>a.id!=='skl').forEach(a=>G.filter(g=>g.a===a.id).forEach((g,gi)=>{
+    const [d,n]=gProg(g),nx=nextStep(g),ls=lastStatus(g),on=done('o-'+g.id);
+    const lab={on:'on track',behind:'behind',stuck:'stuck',done:'done'};
+    h+=`<div class="orow${on?' reached':''}" style="--c:${a.c};animation-delay:${gi*60}ms"><span class="bar8"></span><div><h3>${esc(txt('t-'+g.id,g.t))}${g.mine?'<span class="mine">yours</span>':''}</h3><div class="nx">${on?'Outcome reached.':nx?`Next: <b>${esc(nx[1])}</b> · ${esc(nx[0])}`:'Every step is done. Tick the outcome when it\u2019s real.'}${ls?` · Last review: ${lab[ls[1]]||ls[1]} in ${MONTHS[ls[0]]}`:''}</div></div><div><div class="pbar" aria-label="${d} of ${n} steps done"><i style="width:${n?d/n*100:0}%"></i></div><div class="qstars" aria-hidden="true">${g.q.map((_,i)=>star(done('q-'+g.id+'-'+i))).join('')}</div></div><label class="otick"><input class="tick" type="checkbox" data-k="o-${g.id}" ${on?'checked':''} aria-label="Outcome reached: ${esc(g.t)}">Outcome reached</label></div>`;
+  }));
+  h+=`<form class="addg" id="addg" autocomplete="off"><h2>Add a goal of your own</h2><p style="margin:0 0 6px">Start from the outcome: what will be true by December 31? Then the four checkpoints that prove you're getting there. Zlanner fills in a step for each month from them, and you can rewrite any step with Edit plan.</p>
+   <div class="two"><div><label class="flabel" for="ag-t">The outcome</label><input type="text" id="ag-t" required maxlength="120" placeholder="For example: a finished linocut print, framed"></div><div><label class="flabel" for="ag-a">Area</label><select id="ag-a">${AREAS.filter(x=>x.id!=='skl').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div></div>
+   <label class="flabel" for="ag-w">Why it matters</label><input type="text" id="ag-w" maxlength="200">
+   <div class="two"><div><label class="flabel" for="ag-f">First step, small enough for this week</label><input type="text" id="ag-f" required maxlength="160"></div><div><label class="flabel" for="ag-fd">By</label><input type="text" id="ag-fd" maxlength="20" placeholder="Jan 15"></div></div>
+   <div class="qq">${[0,1,2,3].map(i=>`<div><label class="flabel" for="ag-q${i}">Q${i+1} milestone, by ${QDUE[i]}</label><input type="text" id="ag-q${i}" required maxlength="160"></div>`).join('')}</div>
+   <p style="margin:16px 0 0"><button class="btn" type="submit">Add this goal</button><span class="msg" id="ag-msg" role="status"></span></p></form>`;
+  $('#outcomes').innerHTML=h;
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='addg')return;e.preventDefault();
+  const v=id=>$('#'+id).value.trim(),t=v('ag-t'),q=[0,1,2,3].map(i=>v('ag-q'+i));
+  if(!t||!v('ag-f')||q.some(x=>!x)){$('#ag-msg').textContent='Fill in the outcome, the first step and all four milestones.';return}
+  const id='u'+Date.now().toString(36);
+  const m=MONTHS.map((_,i)=>{const k=Math.floor(i/3);return i%3===2?'Check: '+q[k]:'Work toward: '+q[k]});
+  put('cg-'+id,{a:$('#ag-a').value,t,why:v('ag-w'),f:[v('ag-f'),v('ag-fd')||'this week'],q:q.map(x=>[x,x]),m,at:Date.now()});
+  syncCustom();outcomes();$('#ag-msg').textContent='Added. It\u2019s on every page now.';
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-hzadd],[data-hzdel],[data-gdel],[data-goadd]');if(!t)return;
+  if(t.dataset.goadd){setTimeout(()=>{const f=$('#ag-t');if(f){f.scrollIntoView({block:'center'});f.focus()}},60);return}
+  if(t.dataset.hzadd){const y=+t.dataset.hzadd,inp=document.querySelector(`[data-hzin="${y}"]`),s=inp.value.trim();if(!s)return;const items=[...(S['hz-list']?.items||[]),{id:'x'+Date.now().toString(36),y,t:s.slice(0,140),mine:true}];put('hz-list',{items});outcomes();return}
+  if(t.dataset.hzdel){const items=(S['hz-list']?.items||[]).filter(x=>x.id!==t.dataset.hzdel);put('hz-list',{items});outcomes();return}
+  if(t.dataset.gdel){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Remove it? Tap again';setTimeout(()=>{t.dataset.sure='';t.textContent='Remove this goal'},3000);return}
+    put('cg-'+t.dataset.gdel,{gone:true,at:Date.now()});syncCustom();goals();return}
+});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ym]');if(!a)return;curM=+a.dataset.ym;calSel=null;});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.hzin){e.preventDefault();document.querySelector(`[data-hzadd="${e.target.dataset.hzin}"]`).click()}});
+
+
+/* calendar dates (kept in this browser, never in this page's code) */
+const CK=[['goal','Life plan','var(--sun)'],['kid','Family and school','var(--hom)'],['trip','Trip','var(--link)'],['wed','Wedding','#E8A0BF'],['work','Work','var(--path)'],['faith','Faith','var(--fth)'],['learn','Learning','var(--skl)'],['day','Holiday','var(--muted)']];
+const ckind=k=>CK.find(x=>x[0]===k)||CK[CK.length-1];
+const CST={works:'in the works',plan:'plan',opt:'optional'};
+const ZDL=[['2027-02-28','First leather journal (JRN 110)'],['2027-05-31','Mugs and ashtrays (CRF 130)'],['2027-08-31','E-ink wall display (HW 120)'],['2027-08-31','Floral design approved (FLR 140)'],['2027-09-30','Wedding sign packed (CRF 130)'],['2027-12-15','Portfolio and brand case study (DSN 150, BRD 170)']];
+let calSel=null;
+const calData=()=>{const c=S.cal||{};return{ev:Array.isArray(c.ev)?c.ev:[],nd:Array.isArray(c.nd)?c.nd:[]}};
+const ymd=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const calLen=x=>Math.round((new Date(x.e||x.s)-new Date(x.s))/864e5)+1;
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return MS[m-1]+' '+d};
+function calAuto(m){
+  const out=[];const rd=+(REVIEW[m].match(/\d+/)||[0])[0];if(rd)out.push({s:ymd(m,rd),e:ymd(m,rd),t:(m===11?'Year-end review':m%3===2?'Quarter check-in':'Monthly review'),k:'goal',auto:1});
+  let d=1;while(new Date(2027,m,d).getDay()!==0)d++;if(MBLOCKS.some(b=>b.id==='cards'))out.push({s:ymd(m,d),e:ymd(m,d),t:'Card session',k:'goal',auto:1});
+  if(m===0){const by={};G.forEach(g=>{const n=+(String(g.f&&g.f[1]||'').match(/^Jan (\d+)/)||[0,0])[1];if(n)by[n]=(by[n]||0)+1});Object.keys(by).forEach(n=>out.push({s:ymd(0,+n),e:ymd(0,+n),t:`First steps due (${by[n]})`,k:'goal',auto:1}))}
+  ZDL.forEach(z=>{if(+z[0].slice(5,7)-1===m)out.push({s:z[0],e:z[0],t:'Zyllabus: '+z[1],k:'learn',st:'opt',auto:1})});
+  return out;
+}
+function calMonth(m){
+  const a=ymd(m,1),b=ymd(m,new Date(2027,m+1,0).getDate());
+  return calData().ev.filter(x=>x.s<=b&&(x.e||x.s)>=a).concat(calAuto(m)).sort((x,y)=>x.s<y.s?-1:x.s>y.s?1:(x.auto?1:0)-(y.auto?1:0));
+}
+function calHTML(m){
+  const items=calMonth(m),days=new Date(2027,m+1,0).getDate(),off=(new Date(2027,m,1).getDay()+6)%7;
+  const sel=calSel&&calSel.m===m?calSel.d:null;
+  const today=now.getFullYear()===2027&&now.getMonth()===m?now.getDate():0;
+  let g=DAYN.map(d=>`<div class="dh" aria-hidden="true">${d.slice(0,2)}</div>`).join('')+'<div></div>'.repeat(off);
+  for(let d=1;d<=days;d++){
+    const ds=ymd(m,d),on=items.filter(x=>x.s<=ds&&(x.e||x.s)>=ds);
+    const one=on.filter(x=>(x.e||x.s)===x.s),span=on.filter(x=>(x.e||x.s)!==x.s&&calLen(x)<=21);
+    g+=`<button type="button" class="dc${d===today?' today':''}${on.length?'':' empty'}" data-cd="${d}" aria-pressed="${sel===d}" style="animation-delay:${(off+d)*12}ms" aria-label="${MONTHS[m]} ${d}: ${on.length?on.length+' on the calendar':'nothing yet'}" title="${esc(on.map(x=>x.t).join(' · '))}"><span class="n">${d}</span>${span.length?`<span class="bars">${span.slice(0,3).map(x=>`<i style="--c:${ckind(x.k)[2]}"></i>`).join('')}</span>`:''}${one.length?`<span class="dots">${one.slice(0,6).map(x=>`<i style="--c:${ckind(x.k)[2]}"></i>`).join('')}</span>`:''}</button>`;
+  }
+  const shown=sel?items.filter(x=>{const ds=ymd(m,sel);return x.s<=ds&&(x.e||x.s)>=ds}):items;
+  const own=calData().ev.length;
+  let h=`<div class="cal"><h4><span>On the calendar${sel?` · ${MONTHS[m]} ${sel}`:''}</span>${sel?'<button type="button" class="btn ghost" data-call="1" style="min-height:36px;padding:6px 12px">Show the whole month</button>':''}</h4><div class="mgrid">${g}</div>`;
+  h+=`<ul class="clist">${shown.map((x,i)=>{const k=ckind(x.k);const multi=(x.e||x.s)!==x.s;return `<li class="${x.auto?'auto':''}" style="animation-delay:${i*30}ms"><span class="when">${fmtD(x.s)}${multi?`<br>to ${fmtD(x.e)}`:''}</span><span><span class="t">${esc(x.t)}</span><span class="k" style="--c:${k[2]}"><i></i>${k[1]}${CST[x.st]?`<b>${CST[x.st]}</b>`:''}</span></span>${x.auto?'<span></span>':`<button type="button" class="x" data-cdel="${esc(x.id)}" aria-label="Remove ${esc(x.t)}">&times;</button>`}</li>`}).join('')||'<li><span></span><span class="muted">Nothing on this day yet.</span><span></span></li>'}</ul>`;
+  if(!own)h+=`<p class="small muted" style="margin:10px 0 0">Your own dates aren\u2019t in this browser yet. Use <b>Load my private file</b> at the bottom of the page, or add one below.</p>`;
+  h+=`<details class="cadd"><summary>Add a date</summary><div class="cform"><input type="date" id="ca-s" min="2027-01-01" max="2027-12-31" value="${ymd(m,sel||1)}" aria-label="Date"><input type="date" id="ca-e" min="2027-01-01" max="2027-12-31" aria-label="Last day, for a trip or a span (optional)" title="Last day (optional)"><input type="text" id="ca-t" placeholder="What is it?" aria-label="What is it?"><select id="ca-k" aria-label="Kind">${CK.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select><button type="button" class="btn" data-cadd="1">Add it</button></div><p class="small muted" style="margin:6px 0 0">The second date is the last day, for a trip or anything that spans days.</p></details>`;
+  const nd=calData().nd;
+  if(nd.length)h+=`<details class="cadd"><summary>Waiting for a date (${nd.length})</summary><ul class="clist cnd">${nd.map(x=>`<li><span><span class="t">${esc(x.t)}</span>${x.n?`<small>${esc(x.n)}</small>`:''}</span><input type="date" min="2027-01-01" max="2027-12-31" data-ndin="${esc(x.id)}" aria-label="Date for ${esc(x.t)}"><button type="button" class="btn ghost" data-nset="${esc(x.id)}" style="min-height:40px;padding:6px 12px">Set</button></li>`).join('')}</ul></details>`;
+  return h+'</div>';
+}
+function calPut(c){put('cal',{ev:c.ev,nd:c.nd})}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-cd],[data-call],[data-cdel],[data-cadd],[data-nset]');if(!t)return;
+  const c=calData();
+  if(t.dataset.cd){const d=+t.dataset.cd;calSel=(calSel&&calSel.m===curM&&calSel.d===d)?null:{m:curM,d};monthPanel();const b=document.querySelector(`[data-cd="${d}"]`);b&&b.focus();return}
+  if(t.dataset.call){calSel=null;monthPanel();return}
+  if(t.dataset.cdel){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='?';t.setAttribute('aria-label','Tap again to remove');setTimeout(()=>{t.dataset.sure='';t.innerHTML='&times;'},3000);return}
+    calPut({ev:c.ev.filter(x=>x.id!==t.dataset.cdel),nd:c.nd});monthPanel();return}
+  if(t.dataset.cadd){const s=$('#ca-s').value,e2=$('#ca-e').value,tt=$('#ca-t').value.trim();if(!s||!tt||!s.startsWith('2027-')){$('#ca-t').focus();return}
+    c.ev.push({id:'c'+Date.now().toString(36),s,e:e2&&e2>=s?e2:s,t:tt.slice(0,160),k:$('#ca-k').value});calPut(c);curM=+s.slice(5,7)-1;calSel={m:curM,d:+s.slice(8,10)};render();return}
+  if(t.dataset.nset){const inp=document.querySelector(`[data-ndin="${t.dataset.nset}"]`),s=inp&&inp.value;if(!s||!s.startsWith('2027-')){inp&&inp.focus();return}
+    const it=c.nd.find(x=>x.id===t.dataset.nset);if(!it)return;c.ev.push({id:'c'+Date.now().toString(36),s,e:s,t:it.t,k:'goal',st:'plan'});calPut({ev:c.ev,nd:c.nd.filter(x=>x.id!==it.id)});curM=+s.slice(5,7)-1;calSel={m:curM,d:+s.slice(8,10)};render();return}
+});
+function calImport(j){
+  const c=calData();const seen=new Set(c.ev.map(x=>x.s+'|'+x.t)),seenN=new Set(c.nd.map(x=>x.t));let add=0,addN=0,i=0;
+  (j.ev||[]).forEach(r=>{const [s,e,t,k,st]=r;if(typeof s!=='string'||!/^2027-\d\d-\d\d$/.test(s)||typeof t!=='string')return;const key=s+'|'+t;if(seen.has(key))return;seen.add(key);c.ev.push({id:'i'+(Date.now()+i++).toString(36),s,e:(typeof e==='string'&&e>=s)?e:s,t:t.slice(0,160),k:ckind(k)[0],st:CST[st]?st:''});add++});
+  (j.nodate||[]).forEach(r=>{const [t,n]=r;if(typeof t!=='string'||seenN.has(t))return;seenN.add(t);c.nd.push({id:'n'+(Date.now()+i++).toString(36),t:t.slice(0,160),n:typeof n==='string'?n.slice(0,300):''});addN++});
+  calPut(c);return [add,addN];
+}
+
+/* render + routing */
+const painted=new Set();
+const VIEWS={front:()=>{wheel();monthPanel()},runway:()=>{window.zRunway&&window.zRunway()},goals,outcomes,year,week,review,skills};
+function view(){const v=(location.hash||'#front').slice(1);return VIEWS[v]?v:'front'}
+function render(){
+  const v=view();
+  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+  VIEWS[v]();
+  if(!painted.has(v)){painted.add(v);setTimeout(()=>document.querySelector(`section[data-v="${v}"]`).classList.add('still'),1600)}
+  if(document.body.classList.contains('editing'))setEditable(true);
+}
+function soft(){
+  const a=document.activeElement;
+  if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&a.type==='text'||a.isContentEditable))return;
+  const y=scrollY,open=[...document.querySelectorAll('details')].map(d=>d.open);
+  render();
+  document.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true});
+  scrollTo(0,y);
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* events */
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('.tick')){put('p-'+t.dataset.k,{done:t.checked,at:Date.now()});document.querySelectorAll(`.tick[data-k="${t.dataset.k}"]`).forEach(x=>{if(x!==t)x.checked=t.checked});if(view()==='front')wheel();else if(view()==='outcomes')outcomes();}
+  else if(t.matches('select[data-w]')){put('w-'+t.dataset.w,{d:+t.value});week();}
+  else if(t.id==='hours'){put('pref',{hours:+t.value});week();}
+});
+document.addEventListener('input',e=>{if(e.target.id==='hours'){$('#hoursout').textContent=e.target.value+' h'}});
+const timers={};
+function later(key,fn){clearTimeout(timers[key]);status('Saving…');timers[key]=setTimeout(fn,700)}
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.n)later(t.dataset.n,()=>put(t.dataset.n,{text:t.value}));
+  else if(t.dataset.rn){const id='r-'+t.dataset.rn;later(id,()=>put(id,{...(S[id]||{}),note:t.value}));}
+  else if(t.dataset.rq){const id='rq-'+t.dataset.rq,f=t.dataset.f;later(id+f,()=>put(id,{...(S[id]||{}),[f]:t.value}));}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-m],a[data-rv]');if(!t)return;
+  if(t.dataset.mv){curM=Math.max(0,Math.min(11,curM+ +t.dataset.mv));wheel();monthPanel();}
+  else if(t.dataset.m!==undefined&&t.classList.contains('mlab')){curM=+t.dataset.m;wheel();monthPanel();}
+  else if(t.dataset.tg){const k=t.dataset.tg,v=!done(k);put('p-'+k,{done:v,at:Date.now()});year();}
+  else if(t.dataset.rm!==undefined){revM=+t.dataset.rm;review();}
+  else if(t.dataset.r){const id='r-'+t.dataset.r,cur=S[id]?.s;put(id,{...(S[id]||{}),s:cur===t.dataset.s?'':t.dataset.s});review();}
+  else if(t.dataset.rv!==undefined){revM=+t.dataset.rv;}
+  else if(t.id==='edit'){const on=!document.body.classList.contains('editing');document.body.classList.toggle('editing',on);t.setAttribute('aria-pressed',on);t.textContent=on?'Done editing':'Edit plan';setEditable(on);}
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(t.classList&&t.classList.contains('mlab')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();curM=+t.dataset.m;wheel();monthPanel();}
+  if(t.isContentEditable&&e.key==='Enter'){e.preventDefault();t.blur();}
+  if(view()==='front'&&!/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&!t.isContentEditable&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){curM=Math.max(0,Math.min(11,curM+(e.key==='ArrowLeft'?-1:1)));wheel();monthPanel();}
+});
+function setEditable(on){
+  document.querySelectorAll('[data-e]').forEach(el=>{
+    if(on){el.setAttribute('contenteditable','true');el.setAttribute('role','textbox');}else{el.removeAttribute('contenteditable');el.removeAttribute('role');}
+  });
+}
+document.addEventListener('click',e=>{if(document.body.classList.contains('editing')&&e.target.closest('[data-e]')){e.preventDefault();}},true);
+document.addEventListener('focusout',e=>{
+  const el=e.target;if(!el.dataset||!el.dataset.e||!el.isContentEditable)return;
+  const k=el.dataset.e,v=el.textContent.trim();
+  const prev=S['e-'+k]?.text||'';
+  if(v!==prev)put('e-'+k,{text:v});
+});
+
+/* backup and move */
+$('#bkSave').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Zlanner 2027',saved:new Date().toISOString(),data:S,plan:PLAN,runway:(()=>{try{return JSON.parse(localStorage.getItem('zl27-runway')||'null')}catch(_){return null}})()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zlanner-2027-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('#bkMsg').textContent='Downloaded.'};
+$('#calLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='Zlanner 2027 private')throw 0;let msg=[];if(j.plan&&Array.isArray(j.plan.G)){localStorage.setItem('zl27-plan',JSON.stringify(j.plan));msg.push('your plan')}if(Array.isArray(j.ev)){const [a,n]=calImport(j);msg.push(a+' dates, '+n+' waiting for a date')}$('#bkMsg').textContent='Loaded '+msg.join(' and ')+'. Opening your plan\u2026';setTimeout(()=>location.reload(),900)}catch(_){$('#bkMsg').textContent='That file isn\u2019t your Zlanner private file.'}e.target.value=''};r.readAsText(f)};
+$('#bkLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='Zlanner 2027'||typeof j.data!=='object')throw 0;for(const k of Object.keys(S))delete S[k];Object.assign(S,j.data);lsSave();if(j.runway){try{localStorage.setItem('zl27-runway',JSON.stringify(j.runway))}catch(_){}}if(j.plan&&Array.isArray(j.plan.G)){try{localStorage.setItem('zl27-plan',JSON.stringify(j.plan))}catch(_){}$('#bkMsg').textContent='Loaded. Opening your plan\u2026';setTimeout(()=>location.reload(),900);return}syncCustom();$('#bkMsg').textContent='Loaded.';render()}catch(_){$('#bkMsg').textContent='That file isn\u2019t a Zlanner backup.'}};r.readAsText(f)};
+/* boot */
+Object.assign(S,lsLoad());
+syncCustom();
+render();
+(async()=>{
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){status(Object.keys(S).length?'Saved on this device only':'Ticks save on this device only');return}
+  const to=setTimeout(()=>status('Could not load saved ticks yet'),10000);
+  db.collection('lp').onSnapshot(snap=>{
+    clearTimeout(to);
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    const N={};snap.docs.forEach(d=>{N[d.id]=d.data()});
+    const same=live&&JSON.stringify(Object.entries(N).sort())===JSON.stringify(Object.entries(S).sort());
+    live=true;status('Saved to this page');
+    if(same)return;
+    for(const k of Object.keys(S))delete S[k];
+    Object.assign(S,N);
+    syncCustom();soft();
+  },()=>{clearTimeout(to);status('Could not load saved ticks')});
+})();
+}
+</script>
+
+<script>
+(function(){
+
+/* ---------- plan data (fold-in point) ---------- */
+const AREAS={car:'Career',mny:'Money',hom:'Home',hlt:'Health',com:'Community',fth:'Faith',cre:'Creative',skl:'Plan',opt:'Optional'};
+const RP=((()=>{try{const p=JSON.parse(localStorage.getItem('zl27-plan')||'null');return p&&Array.isArray(p.G)&&p.G.length?p:null}catch(e){return null}})()||{}).runway||null;
+const DAYS=RP&&RP.DAYS||[
+ {d:'2026-12-30',w:'Wed',big:'Dec 30',t:'Clear the decks',c:'var(--mny)'},
+ {d:'2026-12-31',w:'Thu',big:'Dec 31',t:'Close 2026',c:'var(--car)'},
+ {d:'2027-01-01',w:'Fri',big:'Jan 1',t:'Rest and begin',c:'var(--fth)'},
+ {d:'2027-01-02',w:'Jan 2 to 9',big:'Jan 2–9',t:'Runway week',c:'var(--hom)'},
+ {d:'2027-01-10',w:'Sun',big:'Jan 10',t:'Day one of the plan',c:'var(--sun)',goal:true}
+];
+/* must:true shows in "Must-dos only". min = minutes. fixed = a date that is set, not a task. */
+/* Every card names the 2027 goal it sets up (g = goal id from the life plan's G list) and the year-end outcome it moves. */
+const GOALS=RP&&RP.GOALS||{all:['Your whole plan','A year planned and tracked in Zlanner'],opt:['Course load (optional)','Not counted against the life plan']};
+/* must:true shows in "Must-dos only". min = minutes. fixed = a set date, not a task. */
+const PREP=RP&&RP.PREP||[
+ {id:'review',d:'2026-12-31',a:'skl',g:['all'],must:1,min:45,t:'Answer your 2026 year-end review',n:'Three questions, below the days.'},
+ {id:'week',d:'2026-12-31',a:'skl',g:['all'],must:1,min:15,t:'Pick days for your weekly blocks',n:'In the Week tab.'},
+ {fixed:1,d:'2027-01-01',t:'Rest day: no plan steps'},
+ {id:'zl',d:'2027-01-02',a:'skl',g:['all'],must:1,min:10,t:'Put Zlanner on your phone\'s home screen',n:'One tap to the plan makes the weekly check-in easy to keep.'},
+ {id:'f0',d:'2027-01-10',a:'skl',g:['all'],must:1,min:20,t:'Do your first steps'}
+];
+const HEADSTART=RP&&RP.HEADSTART||[];
+const REVIEWQ=[
+ {id:'moved',q:'What moved in 2026?'},
+ {id:'stuck',q:'What got stuck, and why?'},
+ {id:'carry',q:'One thing to carry into 2027, and one to leave behind'}
+];
+
+/* ---------- state ---------- */
+const KEY='zl27-runway';
+let S={done:{},mode:'all',hs:{},rv:{},sel:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector('#runway '+s.replace(/^#/,'#'));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const col=a=>a==='opt'?'var(--skl)':`var(--${a})`;
+
+function items(day){
+  const base=PREP.filter(p=>p.d===day);
+  if(day==='2026-12-31')HEADSTART.filter(h=>S.hs[h.id]).forEach(h=>base.push({id:h.id,d:day,a:h.a,g:h.g,t:h.t,n:'Head start, moved from your '+h.from+'.'}));
+  return base;
+}
+const tasks=()=>DAYS.flatMap(x=>items(x.d)).filter(p=>!p.fixed&&(S.mode==='all'||p.must||S.hs[p.id]));
+
+const goalLine=p=>(p.g||[]).length?`<span class="moves">${p.g.map(k=>`<span><b>${esc(GOALS[k][0])}</b> → ${esc(GOALS[k][1])}</span>`).join('')}</span>`:'';
+function renderDays(){
+  document.getElementById('runway').classList.toggle('light',S.mode==='light');
+  $('#daylist').innerHTML=DAYS.map((x,i)=>{
+    const its=items(x.d);
+    const mins=its.filter(p=>!p.fixed&&p.a!=='opt'&&(S.mode==='all'||p.must)).reduce((n,p)=>n+(p.min||0),0);
+    return `<article class="day${x.goal?' goal':''}${S.sel===x.d?' sel':''}" id="d-${x.d}" style="--c:${x.c};animation-delay:${i*70}ms">
+      <div class="dhead"><h2>${esc(x.big)}</h2><span class="mono">${esc(x.w)}</span>${mins?`<span class="mono" style="border:0">about ${mins>=60?(mins/60).toFixed(mins%60?1:0)+' h':mins+' min'}</span>`:''}</div>
+      <p class="theme">${esc(x.t)}</p>
+      <ul class="ticks">${its.map((p,j)=>p.fixed?`<li class="fixed" style="animation-delay:${j*40}ms">${esc(p.t)}</li>`:
+        `<li class="${p.must||S.hs[p.id]?'':'opt'}" style="animation-delay:${j*40}ms"><label class="row"><input type="checkbox" class="rtick" data-id="${p.id}" ${S.done[p.id]?'checked':''}><span class="tx"><span class="t">${esc(p.t)}</span><span class="chip" style="color:inherit"><i class="sw" style="--c:${col(p.a)}"></i>${AREAS[p.a]}</span>${p.n?`<small>${esc(p.n)}</small>`:''}${goalLine(p)}</span></label></li>`).join('')}</ul>
+    </article>`}).join('');
+  progress();
+}
+
+function progress(){
+  const t=tasks(),d=t.filter(p=>S.done[p.id]).length;
+  $('#progtext').textContent=`${d} of ${t.length} done`;
+  $('#bar').style.width=(t.length?d/t.length*100:0)+'%';
+  const now=new Date(),ny=new Date(2027,0,1);
+  $('#days').textContent=Math.max(0,Math.ceil((ny-now)/864e5));
+  drawPath();
+}
+
+function drawPath(){
+  const xs=DAYS.map((_,i)=>70+i*(860/(DAYS.length-1)));
+  const ys=[70,44,66,40,58];
+  let dpath=`M${xs[0]} ${ys[0]}`;
+  for(let i=1;i<xs.length;i++){const mx=(xs[i-1]+xs[i])/2;dpath+=` C${mx} ${ys[i-1]} ${mx} ${ys[i]} ${xs[i]} ${ys[i]}`}
+  const full=DAYS.map(x=>{const t=items(x.d).filter(p=>!p.fixed&&(S.mode==='all'||p.must||S.hs[p.id]));return t.length&&t.every(p=>S.done[p.id])});
+  let reach=0;while(reach<full.length&&full[reach])reach++;
+  const frac=reach===0?0:Math.min(1,(reach-(reach===DAYS.length?1:0.5))/(DAYS.length-1));
+  $('#path').innerHTML=`
+    <path class="path" d="${dpath}"/>
+    <path class="done" id="donepath" d="${dpath}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-frac*100}"/>
+    <g class="plane" style="offset-path:path('${dpath}')"><path d="M-9 0 9 0 M2 -6 5 0 2 6 M-6 -3 -4 0 -6 3" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    ${DAYS.map((x,i)=>`<g class="node${full[i]?' full':''}${S.sel===x.d?' sel':''}" data-d="${x.d}" tabindex="0" role="button" aria-label="${esc(x.big)}: ${esc(x.t)}">
+      <circle cx="${xs[i]}" cy="${ys[i]}" r="${x.goal?15:11}"/>
+      ${x.goal?`<path class="star" d="M${xs[i]} ${ys[i]-8} l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4z"/>`:''}
+      <text class="big" x="${xs[i]}" y="${ys[i]+34}">${esc(x.big)}</text>
+      <text x="${xs[i]}" y="${ys[i]+50}">${esc(x.t)}</text></g>`).join('')}`;
+}
+
+function renderPick(){
+  $('#pick').innerHTML=HEADSTART.map(h=>`<button type="button" data-hs="${h.id}" aria-pressed="${!!S.hs[h.id]}">${esc(h.t)}<small>${S.hs[h.id]?'On New Year\'s Eve':'Stays as your '+esc(h.from)}</small></button>`).join('');
+}
+function renderReview(){
+  $('#review').innerHTML=REVIEWQ.map(r=>`<label class="flabel" for="rv-${r.id}">${esc(r.q)}</label><textarea id="rv-${r.id}" data-rv="${r.id}">${esc(S.rv[r.id]||'')}</textarea>`).join('');
+}
+
+document.addEventListener('change',e=>{
+  if(!e.target.closest('#runway'))return;const id=e.target.dataset.id;if(!id)return;
+  S.done[id]=e.target.checked;save();progress();
+});
+let tmr;
+document.addEventListener('input',e=>{
+  if(!e.target.closest('#runway'))return;const id=e.target.dataset.rv;if(!id)return;
+  S.rv[id]=e.target.value;clearTimeout(tmr);
+  tmr=setTimeout(()=>{save();$('#saved').textContent='Saved on this device';
+    if(REVIEWQ.every(r=>(S.rv[r.id]||'').trim())&&!S.done.review){S.done.review=true;save();renderDays()}},500);
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#runway'))return;const m=e.target.closest('[data-mode]');
+  if(m){S.mode=m.dataset.mode;save();document.querySelectorAll('#runway [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===m));renderDays();return}
+  const h=e.target.closest('[data-hs]');
+  if(h){const id=h.dataset.hs;S.hs[id]=!S.hs[id];if(!S.hs[id])delete S.done[id];save();renderPick();renderDays();return}
+  const n=e.target.closest('.node');
+  if(n)selectDay(n.dataset.d);
+});
+document.addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.node');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectDay(n.dataset.d)}});
+function selectDay(d){S.sel=d;save();renderDays();const el=document.getElementById('d-'+d);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* default selection: today, if it is on the runway */
+(function(){const t=new Date(),iso=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  const hit=DAYS.slice().reverse().find(x=>x.d<=iso);if(!S.sel&&hit)S.sel=hit.d})();
+document.querySelectorAll('#runway [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+renderPick();renderReview();renderDays();
+window.zRunway=()=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}renderPick();renderReview();renderDays()};
+
+})();
+</script>
+</body>
+</html>
