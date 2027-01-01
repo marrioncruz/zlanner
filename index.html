@@ -371,7 +371,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <div class="front">
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
     <div>
-      <h1 id="fronttitle">Monthly</h1>
+      <h1 id="fronttitle"><span class="y">Monthly</span></h1>
       <div class="panel" id="monthpanel"></div>
     </div>
   </div>
@@ -380,7 +380,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   
 <section data-v="week">
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
-  <h1>Weekly rhythm</h1>
+  <h1><span class="y">Weekly</span></h1>
   <div class="budget">
     <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
     <input type="range" id="hours" min="0" max="40" step="1" value="0">
@@ -389,13 +389,13 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
     <span id="loadtext"></span>
   </div>
   <div class="week" id="weekgrid"></div>
-  <div class="monthly"><h2>Once a month</h2><div class="week" id="monthgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
+  <div class="monthly"><h2><span class="y">Once a month</span></h2><div class="week" id="monthgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
 </section>
 
   
 <section data-v="year">
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
-  <h1>At-a-Glance</h1>
+  <h1><span class="y">At-a-Glance</span></h1>
   <div class="scroll"><div class="grid" id="yeargrid"></div></div>
   <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp;</p>
 </section>
@@ -428,7 +428,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
       <div class="pick" id="pick"></div>
     </section>
     <section class="box" aria-labelledby="rvh">
-      <h2 id="rvh">Close out 2026</h2>
+      <h2 id="rvh">Close out <span class="y">2026</span></h2>
       <div id="review"></div>
       <div class="save" id="saved"></div>
     </section>
@@ -436,18 +436,18 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 </section>
 
 <section data-v="goals">
-  <h1>Goals</h1>
+  <h1><span class="y">Goals</span></h1>
   <p><a class="btn ghost" href="#outcomes" data-goadd="1">+ New Goal</a></p>
   <div id="goallist"></div>
 </section>
 
 <section data-v="outcomes">
-  <h1>Til 2031</h1>
+  <h1><span class="y">Til 2031</span></h1>
   <div id="outcomes"></div>
 </section>
 
 <section data-v="review">
-  <h1>Monthly review</h1>
+  <h1><span class="y">Monthly review</span></h1>
   <div class="chips" id="rchips" role="group" aria-label="Month"></div>
   <div class="rv">
     <div id="rgoals"></div>
@@ -456,17 +456,16 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 </section>
 
 <section data-v="books" id="books">
-  <h1>Books</h1>
+  <h1><span class="y">Books</span></h1>
   <div id="booksapp"></div>
 </section>
 
 <section data-v="skills">
-  <h1>Zyllabus</h1>
+  <h1><span class="y">Zyllabus</span></h1>
   <a class="btn" href="https://marrioncruz.github.io/zyllabus/#front">Open Zyllabus</a>
   <div class="map" id="skillmap"></div>
 </section>
 </main>
-<footer><div class="wrap muted">This public page holds no personal details: your plan, dates, ticks and words load from your private file and live in this browser only.<p class="bk"> <button class="btn ghost" type="button" id="bkSave">Back up my planner</button> <label class="btn ghost">Load a backup<input type="file" id="bkLoad" accept="application/json,.json" hidden></label> <label class="btn ghost">Load my private file<input type="file" id="calLoad" accept="application/json,.json" hidden></label> <span id="bkMsg" role="status"></span></p></div></footer>
 
 <script>
 {
