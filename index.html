@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zlanner · 2027</title>
-<meta name="description" content="Zlanner: your 2027 life plan, one month at a time.">
+<meta name="description" content="Zlanner: A planner">
 <meta name="apple-mobile-web-app-title" content="Zlanner">
 <meta name="theme-color" content="#F4EEDF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23F4EEDF' stroke='%231C1A17' stroke-width='1.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='18' cy='18' r='7' fill='%23FFD84C' stroke='%231C1A17' stroke-width='1.5'/%3E%3Ccircle cx='31' cy='11' r='2.5' fill='%231C1A17'/%3E%3C/svg%3E">
@@ -356,30 +356,38 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 <header class="top"><div class="wrap bar">
   <a class="brand" href="#front" aria-label="Zlanner, this month">
     <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="7" fill="#FFD84C" stroke="#1C1A17" stroke-width="1.5"/><circle cx="31" cy="11" r="2.5" fill="currentColor"/></svg>
-    <span><b>Zlanner</b> 2027 life plan</span>
+    <span><b>Zlanner</b> 2027</span>
   </a>
   <span class="save" id="save" aria-live="polite">Loading your ticks</span>
   <button class="edit" id="edit" type="button" aria-pressed="false">Edit plan</button>
 </div>
 <div class="wrap"><nav class="tabs" aria-label="Sections">
-  <a href="#front">This month</a><a href="#runway">Runway</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#year">Year</a><a href="#week">Week</a><a href="#review">Review</a><a href="#books">Books</a><a href="#skills">Zyllabus</a>
+  <a href="#front">This Month/a><a href="#year">Year</a><a href="#runway">Runway</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#week">Week</a><a href="#review">Review</a><a href="#books">Books</a><a href="#skills">Skills</a>
 </nav></div></header>
 
 <main class="wrap">
+  
 <section data-v="front">
   <div class="front">
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
     <div>
-      <h1 id="fronttitle">One month at a time</h1>
+      <h1 id="fronttitle">Monthly</h1>
       <div class="panel" id="monthpanel"></div>
     </div>
   </div>
 </section>
 
+<section data-v="year">
+  <h1>At-a-Glance</h1>
+  <div class="scroll"><div class="grid" id="yeargrid"></div></div>
+  <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp;</p>
+</section>
+
+  
 <section data-v="runway" id="runway">
   <div class="hero rhead">
     <div>
-      <h1>Runway to <span class="y">2027</span></h1>
+      <h1><span class="y">Runway to 2027</span></h1>
     </div>
     <div class="count" aria-live="polite">
       <div><div class="n" id="days">0</div><div class="l">days to 2027</div></div>
@@ -388,8 +396,8 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   </div>
 
   <div class="rmode"><div class="seg" role="group" aria-label="How much to show">
-    <button type="button" data-mode="all" aria-pressed="true">Everything</button>
-    <button type="button" data-mode="light" aria-pressed="false">Must-dos only</button>
+    <button type="button" data-mode="all" aria-pressed="true">All</button>
+    <button type="button" data-mode="light" aria-pressed="false">Musts</button>
   </div></div>
   <div class="runway" aria-label="Runway from December 30 to January 10">
     <svg id="path" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img"></svg>
@@ -411,20 +419,14 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 </section>
 
 <section data-v="goals">
-  <h1>Goals and milestones</h1>
-  <p><a class="btn ghost" href="#outcomes" data-goadd="1">Add a goal of your own</a></p>
+  <h1>Goals</h1>
+  <p><a class="btn ghost" href="#outcomes" data-goadd="1">+ New Goal</a></p>
   <div id="goallist"></div>
 </section>
 
 <section data-v="outcomes">
-  <h1>Outcomes, from 2027 to 2031</h1>
+  <h1>Til 2031</h1>
   <div id="outcomes"></div>
-</section>
-
-<section data-v="year">
-  <h1>Year at a glance</h1>
-  <div class="scroll"><div class="grid" id="yeargrid"></div></div>
-  <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp; Optional Zyllabus dates: first journal Feb 28, mugs and ashtrays May 31, e-ink wall and floral design Aug 31, wedding sign Sep 30, portfolio Dec 15. Tap a month’s calendar dots to open that month.</p>
 </section>
 
 <section data-v="week">
