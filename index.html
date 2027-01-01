@@ -362,7 +362,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <button class="edit" id="edit" type="button" aria-pressed="false">Edit plan</button>
 </div>
 <div class="wrap"><nav class="tabs" aria-label="Sections">
-  <a href="#front">This Month/a><a href="#year">Year</a><a href="#runway">Runway</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#week">Week</a><a href="#review">Review</a><a href="#books">Books</a><a href="#skills">Skills</a>
+  <a href="#week">Week</a><a href="#front">Current Month</a><a href="#year">Yearly Dates</a><a href="#runway">Before 2027</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#review">Review</a><a href="#books">Books</a><a href="#skills">Skills</a>
 </nav></div></header>
 
 <main class="wrap">
@@ -377,6 +377,21 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   </div>
 </section>
 
+  
+<section data-v="week">
+  <h1>Weekly rhythm</h1>
+  <div class="budget">
+    <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
+    <input type="range" id="hours" min="0" max="40" step="1" value="0">
+    <div style="flex-basis:100%"></div>
+    <div class="meter" id="meter"><i style="width:0"></i></div>
+    <span id="loadtext"></span>
+  </div>
+  <div class="week" id="weekgrid"></div>
+  <div class="monthly"><h2>Once a month</h2><div class="week" id="monthgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
+</section>
+
+  
 <section data-v="year">
   <h1>At-a-Glance</h1>
   <div class="scroll"><div class="grid" id="yeargrid"></div></div>
@@ -427,19 +442,6 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 <section data-v="outcomes">
   <h1>Til 2031</h1>
   <div id="outcomes"></div>
-</section>
-
-<section data-v="week">
-  <h1>Weekly rhythm</h1>
-  <div class="budget">
-    <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
-    <input type="range" id="hours" min="0" max="40" step="1" value="0">
-    <div style="flex-basis:100%"></div>
-    <div class="meter" id="meter"><i style="width:0"></i></div>
-    <span id="loadtext"></span>
-  </div>
-  <div class="week" id="weekgrid"></div>
-  <div class="monthly"><h2>Once a month</h2><div class="week" id="monthgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
 </section>
 
 <section data-v="review">
