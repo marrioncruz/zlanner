@@ -362,7 +362,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <button class="edit" id="edit" type="button" aria-pressed="false">Edit plan</button>
 </div>
 <div class="wrap"><nav class="tabs" aria-label="Sections">
-  <a href="#week">Week</a><a href="#front">Current Month</a><a href="#year">Yearly Dates</a><a href="#runway">Before 2027</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#review">Review</a><a href="#books">Reading</a><a href="#skills">Skills</a>
+  <a href="#week">Week</a><a href="#front">Current Month</a><a href="#year">Yearly Dates</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#review">Review</a><a href="#books">Reading</a><a href="#skills">Skills</a>
 </nav></div></header>
 
 <main class="wrap">
@@ -382,7 +382,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
   <h1><span class="y">Weekly</span></h1>
   <div class="budget">
-    <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
+    <label for="hours"><b>Hours per week:</b> <span id="hoursout">not set</span></label>
     <input type="range" id="hours" min="0" max="40" step="1" value="0">
     <div style="flex-basis:100%"></div>
     <div class="meter" id="meter"><i style="width:0"></i></div>
@@ -395,45 +395,11 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   
 <section data-v="year">
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
-  <h1><span class="y">At-a-Glance</span></h1>
+  <h1>At-a-Glance</h1>
   <div class="scroll"><div class="grid" id="yeargrid"></div></div>
   <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp;</p>
 </section>
 
-  
-<section data-v="runway" id="runway">
-  <div class="hero rhead">
-    <div>
-      <h1><span class="y">Runway to 2027</span></h1>
-    </div>
-    <div class="count" aria-live="polite">
-      <div><div class="n" id="days">0</div><div class="l">days to 2027</div></div>
-      <div class="prog"><div class="mono" id="progtext">0 of 0 done</div><div class="meter"><i id="bar"></i></div></div>
-    </div>
-  </div>
-
-  <div class="rmode"><div class="seg" role="group" aria-label="How much to show">
-    <button type="button" data-mode="all" aria-pressed="true">All</button>
-    <button type="button" data-mode="light" aria-pressed="false">Musts</button>
-  </div></div>
-  <div class="runway" aria-label="Runway from December 30 to January 10">
-    <svg id="path" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img"></svg>
-  </div>
-
-  <div class="days" id="daylist"></div>
-
-  <div class="two">
-    <section class="box" aria-labelledby="hsh">
-      <h2 id="hsh">Head start</h2>
-      <div class="pick" id="pick"></div>
-    </section>
-    <section class="box" aria-labelledby="rvh">
-      <h2 id="rvh">Close out <span class="y">2026</span></h2>
-      <div id="review"></div>
-      <div class="save" id="saved"></div>
-    </section>
-  </div>
-</section>
 
 <section data-v="goals">
   <h1><span class="y">Goals</span></h1>
@@ -597,7 +563,7 @@ function monthPanel(){
 function goals(){
   let h='';
   AREAS.forEach(a=>{
-    if(a.id==='skl'){h+=`<div class="area"><div class="area-head"><span class="code">Optional</span><h2>Zyllabus</h2></div><p>Optional and at your own pace. Your nine courses (journals, your Z apps, coding, the e-ink wall, studio crafts, florals, UX, graphic design and your brand) live in <a href="https://marrioncruz.github.io/zyllabus/#front">Zyllabus</a>, outside the required plan.</p></div>`;return}
+    if(a.id==='skl'){h+=``;return}
     const gs=G.filter(g=>g.a===a.id);
     h+=`<div class="area"><div class="area-head"><span class="code">${a.code}</span><h2>${esc(a.name)}</h2></div><div class="cards">`;
     gs.forEach((g,gi)=>{
