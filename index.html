@@ -564,12 +564,7 @@ const G=PLAN?PLAN.G:sampleG();
 const SKL=[['EX','A new skill','Jan · first due date in Feb'],['EX','A new skill','Feb · first due date in Mar']];
 const SKD=[[1,58],[4,150],[7,242],[7,242],[8,272],[11,348]];
 const BLOCKS=PLAN&&Array.isArray(PLAN.BLOCKS)?PLAN.BLOCKS:[
- {id:'chk',l:'Weekly check-in',n:'20 minutes: Steps',a:'car',h:.33,d:6,c:'var(--sun)'},
- {id:'cl1',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:0,opt:true},
- {id:'cl2',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:3,d:2,opt:true},
- {id:'cl3',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:4,opt:true},
- {id:'cl4',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:3,d:5,opt:true},
- {id:'cl5',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:6,opt:true}
+ {id:'chk',l:'Weekly check-in',n:'20 minutes: Steps',a:'car',h:.33,d:6,c:'var(--sun)'}
 ];
 const MBLOCKS=PLAN&&Array.isArray(PLAN.MBLOCKS)?PLAN.MBLOCKS:[{id:'rev',l:'Monthly review',n:'Last Sunday, 45 minutes',a:'skl',h:.75}];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Every day'];
@@ -787,7 +782,7 @@ function outcomes(){
     const lab={on:'on track',behind:'behind',stuck:'stuck',done:'done'};
     h+=`<div class="orow${on?' reached':''}" style="--c:${a.c};animation-delay:${gi*60}ms"><span class="bar8"></span><div><h3>${esc(txt('t-'+g.id,g.t))}${g.mine?'<span class="mine">yours</span>':''}</h3><div class="nx">${on?'Outcome reached.':nx?`Next: <b>${esc(nx[1])}</b> · ${esc(nx[0])}`:'Every step is done. Tick the outcome when it\u2019s real.'}${ls?` · Last review: ${lab[ls[1]]||ls[1]} in ${MONTHS[ls[0]]}`:''}</div></div><div><div class="pbar" aria-label="${d} of ${n} steps done"><i style="width:${n?d/n*100:0}%"></i></div><div class="qstars" aria-hidden="true">${g.q.map((_,i)=>star(done('q-'+g.id+'-'+i))).join('')}</div></div><label class="otick"><input class="tick" type="checkbox" data-k="o-${g.id}" ${on?'checked':''} aria-label="Outcome reached: ${esc(g.t)}">Outcome reached</label></div>`;
   }));
-  h+=`<form class="addg" id="addg" autocomplete="off"><h2>Add a goal of your own</h2><p style="margin:0 0 6px">Start from the outcome: what will be true by December 31? Then the four checkpoints that prove you're getting there. Zlanner fills in a step for each month from them, and you can rewrite any step with Edit plan.</p>
+  h+=`<form class="addg" id="addg" autocomplete="off"><h2>Your own goals</h2>
    <div class="two"><div><label class="flabel" for="ag-t">The outcome</label><input type="text" id="ag-t" required maxlength="120" placeholder="For example: a finished linocut print, framed"></div><div><label class="flabel" for="ag-a">Area</label><select id="ag-a">${AREAS.filter(x=>x.id!=='skl').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div></div>
    <label class="flabel" for="ag-w">Why it matters</label><input type="text" id="ag-w" maxlength="200">
    <div class="two"><div><label class="flabel" for="ag-f">First step, small enough for this week</label><input type="text" id="ag-f" required maxlength="160"></div><div><label class="flabel" for="ag-fd">By</label><input type="text" id="ag-fd" maxlength="20" placeholder="Jan 15"></div></div>
