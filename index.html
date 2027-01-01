@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zlanner · 2027</title>
+<meta name="claude:search" content="A yearly planner web app with tabs for the month, year, goals, outcomes, weekly rhythm, reviews, books and a budget. The budget tab splits one paycheck into necessities, investing, set-asides and free money, tracks money goals and logs paychecks. Cream and ink with sunflower accents, animated rings and bars.">
 <meta name="description" content="Zlanner: A planner">
 <meta name="apple-mobile-web-app-title" content="Zlanner">
 <meta name="theme-color" content="#F4EEDF">
@@ -350,6 +351,77 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 #books .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 #books .empty{background:var(--soft);border-radius:16px;padding:20px;max-width:68ch}
 @media (prefers-reduced-motion:reduce){#books *{animation:none!important;transition:none!important}}
+/* budget */
+#budget .bhead{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+#budget .bhead .code{font-family:var(--label);font-size:14px;padding:3px 10px;border-radius:999px;border:1.5px solid var(--ink)}
+#budget .sample{background:var(--sun);color:#1C1A17;border-radius:12px;padding:12px 14px;margin:10px 0 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#budget .sample p{margin:0;flex:1 1 260px}
+#budget .sample .btn.ghost{color:#1C1A17;border-color:#1C1A17}
+#budget .top2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:26px}
+@media(max-width:860px){#budget .top2{grid-template-columns:minmax(0,1fr)}}
+#budget .pc{background:var(--panel);border-radius:16px;padding:20px}
+#budget .pcrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+#budget .pcrow label{font-weight:600}
+#budget .money{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+#budget .money:focus-within{border-color:var(--link)}
+#budget .money span{font-family:var(--label);color:var(--muted)}
+#budget .money input{border:0;background:none;padding:9px 4px;width:7.5em;font-size:16px;outline:none}
+#budget select{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 10px;min-height:44px}
+#budget .split{display:flex;height:46px;border-radius:999px;overflow:hidden;border:2px solid var(--ink);background:var(--bg)}
+#budget .split i{display:block;height:100%;width:0;transition:width .8s var(--rise);position:relative}
+#budget .split i+i{border-left:2px solid var(--ink)}
+#budget .split i.z{border-left:0}
+#budget .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;margin-top:12px}
+#budget .legend div{display:flex;gap:8px;align-items:flex-start}
+#budget .legend b{display:block;font-size:20px;line-height:1.15}
+#budget .legend small{color:var(--muted);font-size:13px}
+#budget .big{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--soft);border-radius:16px;padding:18px}
+#budget .ring{width:190px;height:190px}
+#budget .ring circle{fill:none;stroke-width:14}
+#budget .ring .bg{stroke:var(--line)}
+#budget .ring .fg{stroke:var(--sun);stroke-linecap:round;transition:stroke-dashoffset 1s var(--rise);transform:rotate(-90deg);transform-origin:50% 50%}
+#budget .ring.short .fg{stroke:var(--path)}
+#budget .ring text{fill:var(--ink);text-anchor:middle}
+#budget .ring .n{font:700 30px var(--body)}
+#budget .ring .l{font:12px var(--label)}
+#budget .ring .st{fill:#FFD84C;stroke:#1C1A17;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0;transition:opacity .4s}
+#budget .ring.met .st{opacity:1;animation:twinkle 2.4s ease-in-out infinite}
+#budget .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:6px 0 30px}
+#budget .gcard{background:var(--soft);border-radius:16px;padding:18px;border-top:8px solid var(--mny);animation:rise .5s var(--rise) both}
+#budget .gcard .k{font-family:var(--label);font-size:12px;color:var(--muted)}
+#budget .gcard .v{font-size:28px;font-weight:700;line-height:1.15;margin:4px 0}
+#budget .gcard .ok{display:inline-block;font-family:var(--label);font-size:12px;padding:2px 9px;border-radius:999px;border:1.5px solid var(--ink)}
+#budget .gcard .ok.yes{background:var(--sun);color:#1C1A17;border-color:#1C1A17}
+#budget .gcard .ok.no{background:var(--path);color:#fff;border-color:var(--path)}
+#budget .gcard .pcrow{margin:10px 0 0}
+#budget .bar{height:14px;border-radius:999px;background:var(--bg);overflow:hidden;border:1.5px solid var(--ink);margin:8px 0 4px}
+#budget .bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .8s var(--rise)}
+#budget .sect{margin:30px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+#budget .sect h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+#budget .sect h2 small{font:13px var(--label);color:var(--muted)}
+#budget .tbl{display:grid;gap:0}
+#budget .tr{display:grid;grid-template-columns:minmax(0,2fr) auto minmax(110px,auto) minmax(90px,auto) 44px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);animation:rise .4s var(--rise) both}
+#budget .tr.fund{grid-template-columns:minmax(0,2fr) auto auto auto minmax(150px,1fr) 44px}
+#budget .tr.log{grid-template-columns:minmax(120px,auto) auto auto minmax(90px,auto) 30px 44px}
+#budget .tr.hd{font:12px var(--label);color:var(--muted);border-top:0;animation:none}
+#budget .tr input[type=text].nm{padding:9px 10px}
+#budget .tr .d{font-family:var(--label);font-size:13px;text-align:right}
+#budget .x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;font-size:18px;color:var(--muted)}
+#budget .x:hover{border-color:var(--path);color:var(--path)}
+#budget .add{margin-top:10px}
+#budget .dot6{display:flex;gap:8px;margin:8px 0}
+#budget .dot6 span{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);animation:pop .45s var(--pop) both}
+#budget .dot6 span.y{background:var(--sun)}
+#budget .dot6 span.n{background:var(--path);border-color:var(--path)}
+#budget .hit{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink)}
+#budget .hit.y{background:var(--sun)}#budget .hit.n{background:var(--path);border-color:var(--path)}
+#budget .yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:10px}
+#budget .yr div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+#budget .yr i{display:block;width:70%;max-width:38px;background:var(--mny);border:1.5px solid var(--ink);border-radius:6px 6px 0 0;height:0;transition:height .8s var(--rise)}
+#budget .yr span{font:11px var(--label)}
+#budget .note{font-size:14px;color:var(--muted);max-width:70ch}
+@media(max-width:700px){#budget .tr,#budget .tr.fund,#budget .tr.log{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#budget .tr .nm{grid-column:1/-1}#budget .tr.hd{display:none}}
+@media (prefers-reduced-motion:reduce){#budget *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -358,10 +430,11 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
     <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="7" fill="#FFD84C" stroke="#1C1A17" stroke-width="1.5"/><circle cx="31" cy="11" r="2.5" fill="currentColor"/></svg>
     <span><b>Zlanner</b> 2027</span>
   </a>
+  <span class="save" id="save" aria-live="polite">Loading your ticks</span>
   <button class="edit" id="edit" type="button" aria-pressed="false">Edit plan</button>
 </div>
 <div class="wrap"><nav class="tabs" aria-label="Sections">
-  <a href="#week">Week</a><a href="#front">Current Month</a><a href="#year">Yearly Dates</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#review">Review</a><a href="#books">Reading</a><a href="#skills">Skills</a>
+  <a href="#front">This Month</a><a href="#year">Year</a><a href="#runway">Runway</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#budget">Budget</a><a href="#week">Week</a><a href="#review">Review</a><a href="#books">Books</a><a href="#skills">Skills</a>
 </nav></div></header>
 
 <main class="wrap">
@@ -370,51 +443,84 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <div class="front">
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
     <div>
-      <h1 id="fronttitle"><span class="y">Monthly</span></h1>
+      <h1 id="fronttitle">Monthly</h1>
       <div class="panel" id="monthpanel"></div>
     </div>
   </div>
 </section>
 
+<section data-v="year">
+  <h1>At-a-Glance</h1>
+  <div class="scroll"><div class="grid" id="yeargrid"></div></div>
+  <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp;</p>
+</section>
+
   
+<section data-v="runway" id="runway">
+  <div class="hero rhead">
+    <div>
+      <h1><span class="y">Runway to 2027</span></h1>
+    </div>
+    <div class="count" aria-live="polite">
+      <div><div class="n" id="days">0</div><div class="l">days to 2027</div></div>
+      <div class="prog"><div class="mono" id="progtext">0 of 0 done</div><div class="meter"><i id="bar"></i></div></div>
+    </div>
+  </div>
+
+  <div class="rmode"><div class="seg" role="group" aria-label="How much to show">
+    <button type="button" data-mode="all" aria-pressed="true">All</button>
+    <button type="button" data-mode="light" aria-pressed="false">Musts</button>
+  </div></div>
+  <div class="runway" aria-label="Runway from December 30 to January 10">
+    <svg id="path" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img"></svg>
+  </div>
+
+  <div class="days" id="daylist"></div>
+
+  <div class="two">
+    <section class="box" aria-labelledby="hsh">
+      <h2 id="hsh">Head start</h2>
+      <div class="pick" id="pick"></div>
+    </section>
+    <section class="box" aria-labelledby="rvh">
+      <h2 id="rvh">Close out 2026</h2>
+      <div id="review"></div>
+      <div class="save" id="saved"></div>
+    </section>
+  </div>
+</section>
+
+<section data-v="goals">
+  <h1>Goals</h1>
+  <p><a class="btn ghost" href="#outcomes" data-goadd="1">+ New Goal</a></p>
+  <div id="goallist"></div>
+</section>
+
+<section data-v="outcomes">
+  <h1>Til 2031</h1>
+  <div id="outcomes"></div>
+</section>
+
+<section data-v="budget" id="budget">
+  <div class="bhead"><h1>Budget</h1><span class="code">MNY 110 · Money and income</span></div>
+  <div id="budgetapp"></div>
+</section>
+
 <section data-v="week">
-  <div class="week">
-    <div class="wheel" id="wheel" aria-label="Year wheel"></div>
-  <h1><span class="y">Weekly</span></h1>
+  <h1>Weekly rhythm</h1>
   <div class="budget">
-    <label for="hours"><b>Hours per week:</b> <span id="hoursout">not set</span></label>
+    <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
     <input type="range" id="hours" min="0" max="40" step="1" value="0">
     <div style="flex-basis:100%"></div>
     <div class="meter" id="meter"><i style="width:0"></i></div>
     <span id="loadtext"></span>
   </div>
   <div class="week" id="weekgrid"></div>
-  <div class="monthly"><h2><span class="y">Once a month</span></h2><div class="week" id="monthgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
-</section>
-
-  
-<section data-v="year">
-  <div class="year">
-    <div class="wheel" id="wheel" aria-label="Year wheel"></div>
-  <h1>At-a-Glance</h1>
-  <div class="scroll"><div class="grid" id="yeargrid"></div></div>
-  <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp;</p>
-</section>
-
-
-<section data-v="goals">
-  <h1><span class="y">Goals</span></h1>
-  <p><a class="btn ghost" href="#outcomes" data-goadd="1">+ New Goal</a></p>
-  <div id="goallist"></div>
-</section>
-
-<section data-v="outcomes">
-  <h1><span class="y">Til 2031</span></h1>
-  <div id="outcomes"></div>
+  <div class="monthly"><h2>Once a month</h2><div class="week" id="monthgrid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
 </section>
 
 <section data-v="review">
-  <h1><span class="y">Monthly review</span></h1>
+  <h1>Monthly review</h1>
   <div class="chips" id="rchips" role="group" aria-label="Month"></div>
   <div class="rv">
     <div id="rgoals"></div>
@@ -423,15 +529,17 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 </section>
 
 <section data-v="books" id="books">
-  <h1><span class="y">Books</span></h1>
+  <h1>Books, studied closely</h1>
   <div id="booksapp"></div>
 </section>
 
 <section data-v="skills">
-  <h1><span class="y">Zyllabus</span></h1>
+  <h1>Zyllabus</h1>
   <a class="btn" href="https://marrioncruz.github.io/zyllabus/#front">Open Zyllabus</a>
+  <div class="map" id="skillmap"></div>
 </section>
 </main>
+<footer><div class="wrap muted">This public page holds no personal details: your plan, dates, ticks, budget and words load from your private file and live in this browser only.<p class="bk"> <button class="btn ghost" type="button" id="bkSave">Back up my planner</button> <label class="btn ghost">Load a backup<input type="file" id="bkLoad" accept="application/json,.json" hidden></label> <label class="btn ghost">Load my private file<input type="file" id="calLoad" accept="application/json,.json" hidden></label> <span id="bkMsg" role="status"></span></p></div></footer>
 
 <script>
 {
@@ -440,11 +548,18 @@ const MS=MONTHS.map(m=>m.slice(0,3));
 const QDUE=['Mar 31','Jun 30','Sep 30','Dec 31'];
 const REVIEW=['Sun, Jan 31','Sun, Feb 28','Sat, Mar 27 (Easter is the 28th)','Sun, Apr 25','Sun, May 30','Sun, Jun 27','Sun, Jul 25','Sun, Aug 29','Sun, Sep 26','Sun, Oct 31','Sun, Nov 28','Sun, Dec 26'];
 const AREAS=[
- {id:'car',code:'CAR 201',name:'Career',c:'var(--car)'}
+ {id:'car',code:'CAR 201',name:'Career',c:'var(--car)'},
+ {id:'mny',code:'MNY 110',name:'Money and income',c:'var(--mny)'},
+ {id:'hom',code:'HOM 120',name:'Home and love',c:'var(--hom)'},
+ {id:'hlt',code:'HLT 130',name:'Health',c:'var(--hlt)'},
+ {id:'com',code:'COM 140',name:'Community',c:'var(--com)'},
+ {id:'fth',code:'FTH 150',name:'Faith',c:'var(--fth)'},
+ {id:'cre',code:'CRE 160',name:'Creative',c:'var(--cre)'},
+ {id:'skl',code:'Optional',name:'Zyllabus (optional)',c:'var(--skl)'}
 ];
 const PLAN=(()=>{try{const p=JSON.parse(localStorage.getItem('zl27-plan')||'null');return p&&Array.isArray(p.G)&&p.G.length?p:null}catch(e){return null}})();
 /* The public copy holds no personal goals. Your own plan loads from your private file and stays in this browser. */
-function sampleG(){const F={car:'A next step in your work',};
+function sampleG(){const F={car:'A next step in your work',mny:'A money habit you keep',hom:'A home that works for you',hlt:'A health habit you keep',com:'Time with your people',fth:'A faith or reflection practice',cre:'A finished creative project'};
  return Object.keys(F).map(a=>({id:'s'+a,a,t:F[a],why:'A sample goal. Load your private file to see your own plan.',h:[.5,.5,.5,.5],f:['Write the first step for this goal','Jan 10'],q:[['First quarter milestone','Set it at your first review'],['Second quarter milestone',''],['Third quarter milestone',''],['Year-end outcome','']],m:MONTHS.map(x=>x+' step')}))}
 const G=PLAN?PLAN.G:sampleG();
 const SKL=[['JRN 110','Leather-bound modular journals','Jan to Dec · first journal Feb 28'],['ZAP 210','My Z apps: Zyllabus, Zlanner, busineZz','Jul to Dec'],['COD 101','Learn to code by making things you use','Jan to Dec'],['HW 120','Computers from scratch, to an e-ink wall','Mar to Dec · wall display hung Aug 31'],['CRF 130','Studio crafts: linocut, pottery, stained glass','Jan to Dec · mugs and ashtrays May 31 · wedding sign packed Sep 30'],['FLR 140','Floral design for the wedding','Apr to Nov · florals approved Aug 31'],['UXD 160','Web and UX design: Figma and Google\u2019s tools','Jan to Oct'],['DSN 150','Graphic design: foundations to portfolio','Jan to Dec · portfolio live Dec 15'],['BRD 170','Brand building: remake Studio Constellation','Jan to Dec · brand case study Dec 15']];
@@ -538,8 +653,8 @@ function monthPanel(){
   const m=curM,el=$('#monthpanel');
   const all=G.map(g=>'m-'+g.id+'-'+m),nd=all.filter(done).length;
   let h=`<div class="month-head"><button class="icon" data-mv="-1" aria-label="Previous month" ${m===0?'disabled':''}>&#8592;</button><h2>${MONTHS[m]} 2027</h2><button class="icon" data-mv="1" aria-label="Next month" ${m===11?'disabled':''}>&#8594;</button></div>`;
-  if(!PLAN)h+=`<div class="first"><b>This is the public copy of Zlanner.</b></div>`;
-  if(now.getFullYear()<2027&&m===0)h+=`<p class="mono" style="margin:0">Starts Friday, January 1</p>`;
+  if(!PLAN)h+=`<div class="first"><b>This is the public copy of Zlanner.</b><br>It shows sample goals only. Your own plan and dates stay private: use <b>Load my private file</b> at the bottom of the page, once on each device.</div>`;
+  if(now.getFullYear()<2027&&m===0)h+=`<p class="mono" style="margin:0">Starts Friday, January 1</p><div class="first"><b>Runway to 2027</b><br>Dec 30 to Jan 10: the small things that make day one clean. <a href="#runway" style="color:#1C1A17;font-weight:700">Open the runway</a></div>`;
   h+=`<div class="stats"><div class="stat"><b>${nd} of ${all.length}</b><span>steps done this month</span></div><div class="stat"><b>${G.reduce((n,g)=>n+hrs(g),0).toFixed(1)} h</b><span>a week of required life plan steps</span></div><div class="stat"><b>${G.filter(g=>done('o-'+g.id)).length} of ${G.length}</b><span><a href="#outcomes">outcomes reached</a></span></div></div>`;
   if(m===0){h+=`<div class="first"><h3>First steps, small enough to start this week</h3><ul class="ticks">${G.map(g=>`<li>${tick('f-'+g.id,txt('f-'+g.id,g.f[0]),'By '+g.f[1]+' · '+esc(area(g.a).name),'f-'+g.id)}</li>`).join('')}</ul></div>`}
   AREAS.filter(a=>a.id!=='skl').forEach(a=>{
@@ -556,7 +671,7 @@ function monthPanel(){
 function goals(){
   let h='';
   AREAS.forEach(a=>{
-    if(a.id==='skl'){h+=``;return}
+    if(a.id==='skl'){h+=`<div class="area"><div class="area-head"><span class="code">Optional</span><h2>Zyllabus</h2></div><p>Optional and at your own pace. Your nine courses (journals, your Z apps, coding, the e-ink wall, studio crafts, florals, UX, graphic design and your brand) live in <a href="https://marrioncruz.github.io/zyllabus/#front">Zyllabus</a>, outside the required plan.</p></div>`;return}
     const gs=G.filter(g=>g.a===a.id);
     h+=`<div class="area"><div class="area-head"><span class="code">${a.code}</span><h2>${esc(a.name)}</h2></div><div class="cards">`;
     gs.forEach((g,gi)=>{
@@ -565,7 +680,7 @@ function goals(){
       h+=`<ul class="qs">${g.q.map((q,i)=>`<li>${tick('q-'+g.id+'-'+i,txt('q-'+g.id+'-'+i,q[0]),`<span class="qn">Q${i+1} · ${QDUE[i]}</span><span data-e="c-${g.id}-${i}">${esc(txt('c-'+g.id+'-'+i,q[1]))}</span>`,'q-'+g.id+'-'+i)}</li>`).join('')}</ul>`;
       h+=`<details><summary>Month by month</summary><ul class="ticks">${g.m.map((s,i)=>`<li>${tick('m-'+g.id+'-'+i,txt('m-'+g.id+'-'+i,s),MONTHS[i],'m-'+g.id+'-'+i)}</li>`).join('')}</ul></details>`;
       h+=(g.mine?`<p style="margin:10px 0 0"><button class="btn ghost" type="button" data-gdel="${g.id}">Remove this goal</button></p>`:'');
-      h+=`<label class="flabel" for="n-${g.id}">Notes</label><textarea id="n-${g.id}" data-n="n-${g.id}" placeholder="Etc etc">${esc(S['n-'+g.id]?.text||'')}</textarea></article>`;
+      h+=`<label class="flabel" for="n-${g.id}">Your notes</label><textarea id="n-${g.id}" data-n="n-${g.id}" placeholder="What you learned, what changed">${esc(S['n-'+g.id]?.text||'')}</textarea></article>`;
     });
     h+=`</div></div>`;
   });
@@ -596,7 +711,7 @@ function year(){
 const bday=b=>(S['w-'+b.id]&&Number.isInteger(S['w-'+b.id].d))?S['w-'+b.id].d:b.d;
 function week(){
   const tot=[0,0,0,0,0,0,0];
-  BLOCKS.filter(b=>!b.opt).forEach(b=>{const d=bday(b);if(d===7)for(let i=0;i<7;i++)tot[i]+=b.x7;else tot[d]+=b.h});
+  BLOCKS.filter(b=>!b.opt).forEach(b=>{const d=bday(b);if(d===7)for(let i=0;i<7;i++)tot[i]+=b.h/7;else tot[d]+=b.h});
   let h='';
   DAYN.forEach((dn,i)=>{
     const bs=BLOCKS.filter(b=>bday(b)===i||bday(b)===7);
@@ -706,6 +821,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.
 const CK=[['goal','Life plan','var(--sun)'],['kid','Family and school','var(--hom)'],['trip','Trip','var(--link)'],['wed','Wedding','#E8A0BF'],['work','Work','var(--path)'],['faith','Faith','var(--fth)'],['learn','Learning','var(--skl)'],['day','Holiday','var(--muted)']];
 const ckind=k=>CK.find(x=>x[0]===k)||CK[CK.length-1];
 const CST={works:'in the works',plan:'plan',opt:'optional'};
+const ZDL=[['2027-02-28','First leather journal (JRN 110)'],['2027-05-31','Mugs and ashtrays (CRF 130)'],['2027-08-31','E-ink wall display (HW 120)'],['2027-08-31','Floral design approved (FLR 140)'],['2027-09-30','Wedding sign packed (CRF 130)'],['2027-12-15','Portfolio and brand case study (DSN 150, BRD 170)']];
 let calSel=null;
 const calData=()=>{const c=S.cal||{};return{ev:Array.isArray(c.ev)?c.ev:[],nd:Array.isArray(c.nd)?c.nd:[]}};
 const ymd=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
@@ -855,9 +971,107 @@ document.addEventListener('change',e=>{const t=e.target;
 });
 if(!BLOCKS.some(b=>b.id==='book'))BLOCKS.push({id:'book',l:'Book study',n:'Read with a pencil, then one study stage',a:'cre',h:2,d:0});
 
+/* budget: one paycheck at a time. Numbers live in this browser (and your backup), never on the public page. */
+const BF={weekly:['Every week',52],biweekly:['Every 2 weeks',26],semimonthly:['Twice a month',24],monthly:['Once a month',12]};
+const BPER={check:'each paycheck',month:'a month',year:'a year'};
+const bid=()=>Math.random().toString(36).slice(2,8);
+function bSample(){const y=2027;return{sample:true,freq:'biweekly',pay:2000,rent:1400,floorX:3,buf:300,
+ bills:[{id:bid(),n:'Rent',amt:1400,per:'month'},{id:bid(),n:'Utilities and internet',amt:140,per:'month'},{id:bid(),n:'Phone',amt:60,per:'month'},{id:bid(),n:'Transit pass',amt:86,per:'month'},{id:bid(),n:'Groceries',amt:180,per:'check'},{id:bid(),n:'Renter\u2019s insurance',amt:180,per:'year'}],
+ inv:{per:100,target:5000,have:400},
+ funds:[{id:bid(),n:'A trip',goal:600,by:y+'-04',have:100},{id:bid(),n:'A wedding to attend',goal:900,by:y+'-11',have:0},{id:bid(),n:'Cards and gifts',goal:240,by:y+'-12',have:0}],
+ log:[{id:bid(),d:y+'-01-09',pay:2000,nec:980},{id:bid(),d:y+'-01-23',pay:2000,nec:1060},{id:bid(),d:y+'-02-06',pay:2000,nec:1790}]}}
+function bBlank(){return{freq:'biweekly',pay:0,rent:0,floorX:3,buf:0,bills:[],inv:{per:0,target:0,have:0},funds:[],log:[]}}
+function BD(){return (S.budget&&typeof S.budget==='object')?S.budget:bSample()}
+function bOwn(){if(!S.budget||typeof S.budget!=='object'){const b=bSample();delete b.sample;S.budget=b}return S.budget}
+const bNum=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const $$=n=>'$'+Math.round(n).toLocaleString('en-US');
+const bCPY=b=>(BF[b.freq]||BF.biweekly)[1];
+function bPerCheck(x,b){const c=bCPY(b);return x.per==='check'?bNum(x.amt):x.per==='year'?bNum(x.amt)/c:bNum(x.amt)*12/c}
+function bChecksLeft(by,b){const [yy,mm]=String(by||'').split('-').map(Number);if(!yy||!mm)return 1;const end=new Date(yy,mm,0),t=new Date();const months=Math.max(0,(end-t)/(864e5*30.44));return Math.max(1,Math.round(months*bCPY(b)/12))}
+function bFundPer(f,b){return Math.max(0,bNum(f.goal)-bNum(f.have))/bChecksLeft(f.by,b)}
+function bCalc(b){const nec=b.bills.reduce((s,x)=>s+bPerCheck(x,b),0),inv=bNum(b.inv.per),fund=b.funds.reduce((s,f)=>s+bFundPer(f,b),0),pay=bNum(b.pay);
+ return{pay,nec,inv,fund,free:pay-nec-inv-fund,left:pay-nec}}
+const bIn=(path,val,w)=>`<span class="money"><span>$</span><input type="text" inputmode="decimal" data-b="${path}" value="${val?Math.round(bNum(val)*100)/100:''}" placeholder="0" ${w?`style="width:${w}"`:''} aria-label="${path}"></span>`;
+function budget(){
+ const b=BD(),el=$('#budgetapp');
+ let h='';
+ if(b.sample)h+=`<div class="sample"><p><b>These are sample numbers.</b> Type over any of them and it becomes your budget, saved in this browser and in your backup file. Nothing you type here reaches the public page.</p><button class="btn ghost" type="button" data-bact="blank">Start blank</button></div>`;
+ h+=`<div class="top2"><div class="pc">
+  <div class="pcrow"><label for="bfreq">Paid</label><select id="bfreq" data-b="freq">${Object.keys(BF).map(k=>`<option value="${k}" ${b.freq===k?'selected':''}>${BF[k][0]}</option>`).join('')}</select>
+  <label>Take-home each paycheck</label>${bIn('pay',b.pay)}</div>
+  <h3>Where one paycheck goes</h3>
+  <div class="split" id="bsplit" role="img" aria-label="Paycheck split"><i style="background:var(--car)"></i><i style="background:var(--hom)"></i><i style="background:var(--com)"></i><i style="background:var(--sun)"></i></div>
+  <div class="legend" id="blegend"></div>
+ </div>
+ <div class="big"><svg class="ring" id="bring" viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="80"/><circle class="fg" cx="100" cy="100" r="80" stroke-dasharray="502.7" stroke-dashoffset="502.7"/><text class="n" x="100" y="100" id="bleft">$0</text><text class="l" x="100" y="122">left after necessities</text><path class="st" d="M100 24l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></svg>
+  <div class="pcrow" style="justify-content:center;margin:8px 0 0"><label>Your target</label>${bIn('buf',b.buf)}</div>
+  <div class="mono" id="bbuftext"></div></div></div>`;
+ h+=`<h2>Money goals</h2><div class="gcards">
+  <div class="gcard"><div class="k">Pay floor</div><div class="v" id="bfloor">$0</div><div class="mono" id="bfloorsub"></div>
+   <div class="pcrow"><label>Rent</label>${bIn('rent',b.rent)}<label>times</label><span class="money"><input type="text" inputmode="decimal" data-b="floorX" value="${b.floorX||3}" style="width:3em" aria-label="times rent"></span></div>
+   <div class="pcrow"><label>Check a job post</label><span class="money"><span>$</span><input type="text" inputmode="decimal" id="bjob" placeholder="pay" aria-label="job pay"></span><select id="bjobper"><option value="hour">an hour</option><option value="year">a year</option><option value="month">a month</option></select></div>
+   <div id="bjobok" class="mono"></div></div>
+  <div class="gcard"><div class="k">Money left, every paycheck</div><div class="v" id="bhits">0 of 0</div><div class="dot6" id="bdots"></div><div class="mono">Paychecks in your log that met your target. Log six to finish a quarter.</div></div>
+  <div class="gcard"><div class="k">Investing</div><div class="v" id="binvpct">0%</div><div class="bar"><i id="binvbar"></i></div><div class="mono" id="binvsub"></div>
+   <div class="pcrow"><label>Each paycheck</label>${bIn('inv.per',b.inv.per,'5em')}</div>
+   <div class="pcrow"><label>Target</label>${bIn('inv.target',b.inv.target,'6em')}<label>In so far</label>${bIn('inv.have',b.inv.have,'6em')}</div></div>
+ </div>`;
+ h+=`<div class="sect"><h2>Necessities <small id="bnecsum"></small></h2><div class="tbl"><div class="tr hd"><span>Bill</span><span>Amount</span><span>How often</span><span>Per paycheck</span><span></span></div>`+
+  b.bills.map((x,i)=>`<div class="tr" style="animation-delay:${i*40}ms"><input type="text" class="nm" data-b="bills.${i}.n" value="${esc(x.n)}" aria-label="Bill name">${bIn('bills.'+i+'.amt',x.amt,'6em')}<select data-b="bills.${i}.per">${Object.keys(BPER).map(k=>`<option value="${k}" ${x.per===k?'selected':''}>${BPER[k]}</option>`).join('')}</select><span class="d" data-bd="bill${i}"></span><button class="x" type="button" data-bdel="bills.${i}" aria-label="Remove ${esc(x.n)}">×</button></div>`).join('')+
+  `</div><button class="btn ghost add" type="button" data-badd="bills">+ Add a bill</button></div>`;
+ h+=`<div class="sect"><h2>Set aside for <small>trips, events and gifts, saved a little each paycheck</small></h2><div class="tbl"><div class="tr fund hd"><span>For</span><span>Need</span><span>By</span><span>Saved</span><span>Progress</span><span></span></div>`+
+  b.funds.map((f,i)=>`<div class="tr fund" style="animation-delay:${i*40}ms"><input type="text" class="nm" data-b="funds.${i}.n" value="${esc(f.n)}" aria-label="Set aside for">${bIn('funds.'+i+'.goal',f.goal,'5em')}<input type="month" data-b="funds.${i}.by" value="${esc(f.by||'')}" min="2027-01" max="2031-12" style="border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px" aria-label="By">${bIn('funds.'+i+'.have',f.have,'5em')}<span><span class="bar" style="display:block"><i data-bf="${i}"></i></span><span class="mono" data-bd="fund${i}"></span></span><button class="x" type="button" data-bdel="funds.${i}" aria-label="Remove ${esc(f.n)}">×</button></div>`).join('')+
+  `</div><button class="btn ghost add" type="button" data-badd="funds">+ Add something to save for</button><p class="note">Big events keep their own budget apps (the wedding and the road trips). Put only the amount you set aside from each paycheck here.</p></div>`;
+ h+=`<div class="sect"><h2>Paycheck log <small>what came in, what necessities took</small></h2><div class="tbl"><div class="tr log hd"><span>Payday</span><span>Take-home</span><span>Necessities</span><span>Left</span><span></span><span></span></div>`+
+  b.log.map((r,i)=>`<div class="tr log" style="animation-delay:${i*40}ms"><input type="date" data-b="log.${i}.d" value="${esc(r.d||'')}" style="border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px" aria-label="Payday">${bIn('log.'+i+'.pay',r.pay,'5.5em')}${bIn('log.'+i+'.nec',r.nec,'5.5em')}<span class="d" data-bd="log${i}"></span><span class="hit" data-bh="${i}"></span><button class="x" type="button" data-bdel="log.${i}" aria-label="Remove payday">×</button></div>`).join('')+
+  `</div><button class="btn ghost add" type="button" data-badd="log">+ Log a paycheck</button>
+  <h3 style="margin-top:22px">Left after necessities, by month</h3><div class="yr" id="byr">${MS.map(m=>`<div><i></i><span>${m[0]}</span></div>`).join('')}</div></div>`;
+ el.innerHTML=h;
+ requestAnimationFrame(bPaint);
+}
+function bPaint(){
+ const b=BD(),c=bCalc(b),P=Math.max(c.pay,c.nec+c.inv+c.fund,1);
+ const parts=[[c.nec,'Necessities','var(--car)'],[c.inv,'Investing','var(--hom)'],[c.fund,'Set aside','var(--com)'],[Math.max(0,c.free),'Free to spend','var(--sun)']];
+ const sp=$('#bsplit');if(!sp)return;
+ [...sp.children].forEach((i,k)=>{const w=parts[k][0]/P*100;i.style.width=w+'%';i.classList.toggle('z',k===0||w===0)});
+ $('#blegend').innerHTML=parts.map(p=>`<div><span class="sw" style="background:${p[2]};margin-top:5px"></span><span><b>${$$(p[0])}</b><small>${p[1]}</small></span></div>`).join('')+(c.free<0?`<div><span class="sw" style="background:var(--path);margin-top:5px"></span><span><b>${$$(-c.free)}</b><small>Short this paycheck</small></span></div>`:'');
+ const buf=bNum(b.buf),r=$('#bring'),f=buf?Math.max(0,Math.min(1,c.left/buf)):(c.left>0?1:0);
+ r.querySelector('.fg').style.strokeDashoffset=502.7*(1-f);r.classList.toggle('met',!!buf&&c.left>=buf);r.classList.toggle('short',!!buf&&c.left<buf);
+ $('#bleft').textContent=$$(c.left);
+ $('#bbuftext').textContent=!buf?'Set a target to track it.':c.left>=buf?`Meets your target, with ${$$(c.left-buf)} extra.`:`${$$(buf-c.left)} under your target.`;
+ const cpy=bCPY(b),floorM=bNum(b.rent)*(bNum(b.floorX)||3);
+ $('#bfloor').textContent=$$(floorM)+' a month';
+ $('#bfloorsub').textContent=floorM?`${$$(floorM*12)} a year, about ${$$(floorM*12/2080)} an hour before taxes`:'Enter your rent to see your floor.';
+ const jv=bNum(($('#bjob')||{}).value),jp=($('#bjobper')||{}).value,jm=jp==='hour'?jv*2080/12:jp==='year'?jv/12:jv;
+ $('#bjobok').innerHTML=!jv||!floorM?'Type a posted pay to check it against your floor.':jm>=floorM?`<span class="ok yes">Meets your floor</span> ${$$(jm-floorM)} a month over`:`<span class="ok no">Under your floor</span> ${$$(floorM-jm)} a month short`;
+ const hits=b.log.map(x=>buf?(bNum(x.pay)-bNum(x.nec)>=buf):null),last=hits.slice(-6);
+ $('#bhits').textContent=`${last.filter(x=>x).length} of ${last.length}`;
+ $('#bdots').innerHTML=Array.from({length:6},(_,i)=>{const v=last[i];return `<span class="${v===true?'y':v===false?'n':''}" style="animation-delay:${i*60}ms"></span>`}).join('');
+ const t=bNum(b.inv.target),hv=bNum(b.inv.have),pct=t?Math.min(100,hv/t*100):0;
+ $('#binvpct').textContent=Math.round(pct)+'%';$('#binvbar').style.width=pct+'%';
+ $('#binvsub').textContent=!t?'Set a target to track it.':c.inv>0?`About ${Math.ceil(Math.max(0,t-hv)/c.inv)} paychecks to go at ${$$(c.inv)} each.`:'Set an amount for each paycheck.';
+ $('#bnecsum').textContent=`${$$(c.nec)} each paycheck · ${$$(c.nec*cpy/12)} a month`;
+ b.bills.forEach((x,i)=>{const e=document.querySelector(`[data-bd="bill${i}"]`);if(e)e.textContent=$$(bPerCheck(x,b))});
+ b.funds.forEach((x,i)=>{const p=bNum(x.goal)?Math.min(100,bNum(x.have)/bNum(x.goal)*100):0,e=document.querySelector(`[data-bf="${i}"]`),d=document.querySelector(`[data-bd="fund${i}"]`);if(e)e.style.width=p+'%';if(d)d.textContent=p>=100?'Saved':`${$$(bFundPer(x,b))} each paycheck`});
+ const mon=Array(12).fill(0);
+ b.log.forEach((x,i)=>{const l=bNum(x.pay)-bNum(x.nec),e=document.querySelector(`[data-bd="log${i}"]`),hh=document.querySelector(`[data-bh="${i}"]`);if(e)e.textContent=$$(l);if(hh)hh.className='hit'+(hits[i]===true?' y':hits[i]===false?' n':'');const m=String(x.d||'').match(/^2027-(\d\d)/);if(m)mon[+m[1]-1]+=Math.max(0,l)});
+ const mx=Math.max(...mon,1);document.querySelectorAll('#byr i').forEach((i,k)=>{i.style.height=(mon[k]/mx*100)+'%';i.title=MS[k]+': '+$$(mon[k])});
+}
+function bSet(path,val){const b=bOwn(),ks=path.split('.');let o=b;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];const k=ks[ks.length-1];o[k]=(k==='n'||k==='d'||k==='by'||k==='freq'||k==='per')?val:bNum(val)}
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#budget'))return;
+ if(t.dataset.b){const was=!!BD().sample;bSet(t.dataset.b,t.value);later('budget',()=>put('budget',S.budget));if(was)$('#budget .sample')?.remove();bPaint()}
+ else if(t.id==='bjob')bPaint();});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#budget'))return;
+ if(t.tagName==='SELECT'&&t.dataset.b){bSet(t.dataset.b,t.value);put('budget',S.budget);budget()}else if(t.id==='bjobper')bPaint();});
+document.addEventListener('click',e=>{const t=e.target.closest('#budget button');if(!t)return;
+ if(t.dataset.bact==='blank'){S.budget=bBlank();put('budget',S.budget);budget();}
+ else if(t.dataset.badd){const b=bOwn(),k=t.dataset.badd;b[k].push(k==='bills'?{id:bid(),n:'New bill',amt:0,per:'month'}:k==='funds'?{id:bid(),n:'Something to save for',goal:0,by:'2027-12',have:0}:{id:bid(),d:new Date().toISOString().slice(0,10),pay:bNum(b.pay),nec:0});put('budget',b);budget();}
+ else if(t.dataset.bdel){const b=bOwn(),[k,i]=t.dataset.bdel.split('.');b[k].splice(+i,1);put('budget',b);budget();}
+});
+
 /* render + routing */
 const painted=new Set();
-const VIEWS={front:()=>{wheel();monthPanel()},runway:()=>{window.zRunway&&window.zRunway()},goals,outcomes,year,week,review,books,skills};
+const VIEWS={front:()=>{wheel();monthPanel()},runway:()=>{window.zRunway&&window.zRunway()},goals,outcomes,budget,year,week,review,books,skills};
 function view(){const v=(location.hash||'#front').slice(1);return VIEWS[v]?v:'front'}
 function render(){
   const v=view();
@@ -924,7 +1138,7 @@ document.addEventListener('focusout',e=>{
 
 /* backup and move */
 $('#bkSave').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Zlanner 2027',saved:new Date().toISOString(),data:S,plan:PLAN,runway:(()=>{try{return JSON.parse(localStorage.getItem('zl27-runway')||'null')}catch(_){return null}})()},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zlanner-2027-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('#bkMsg').textContent='Downloaded.'};
-$('#calLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='Zlanner 2027 private')throw 0;let msg=[];if(j.plan&&Array.isArray(j.plan.G)){localStorage.setItem('zl27-plan',JSON.stringify(j.plan));msg.push('your plan')}if(Array.isArray(j.ev)){const [a,n]=calImport(j);msg.push(a+' dates, '+n+' waiting for a date')}$('#bkMsg').textContent='Loaded '+msg.join(' and ')+'. Opening your plan\u2026';setTimeout(()=>location.reload(),900)}catch(_){$('#bkMsg').textContent='That file isn\u2019t your Zlanner private file.'}e.target.value=''};r.readAsText(f)};
+$('#calLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='Zlanner 2027 private')throw 0;let msg=[];if(j.plan&&Array.isArray(j.plan.G)){localStorage.setItem('zl27-plan',JSON.stringify(j.plan));msg.push('your plan')}if(j.budget&&typeof j.budget==='object'){put('budget',j.budget);msg.push('your budget')}if(Array.isArray(j.ev)){const [a,n]=calImport(j);msg.push(a+' dates, '+n+' waiting for a date')}$('#bkMsg').textContent='Loaded '+msg.join(' and ')+'. Opening your plan\u2026';setTimeout(()=>location.reload(),900)}catch(_){$('#bkMsg').textContent='That file isn\u2019t your Zlanner private file.'}e.target.value=''};r.readAsText(f)};
 $('#bkLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='Zlanner 2027'||typeof j.data!=='object')throw 0;for(const k of Object.keys(S))delete S[k];Object.assign(S,j.data);lsSave();if(j.runway){try{localStorage.setItem('zl27-runway',JSON.stringify(j.runway))}catch(_){}}if(j.plan&&Array.isArray(j.plan.G)){try{localStorage.setItem('zl27-plan',JSON.stringify(j.plan))}catch(_){}$('#bkMsg').textContent='Loaded. Opening your plan\u2026';setTimeout(()=>location.reload(),900);return}syncCustom();$('#bkMsg').textContent='Loaded.';render()}catch(_){$('#bkMsg').textContent='That file isn\u2019t a Zlanner backup.'}};r.readAsText(f)};
 /* boot */
 Object.assign(S,lsLoad());
