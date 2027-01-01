@@ -562,10 +562,10 @@ const PLAN=(()=>{try{const p=JSON.parse(localStorage.getItem('zl27-plan')||'null
 function sampleG(){const F={car:'A next step in your work',mny:'A money habit you keep',hom:'A home that works for you',hlt:'A health habit you keep',com:'Time with your people',fth:'A faith or reflection practice',cre:'A finished creative project'};
  return Object.keys(F).map(a=>({id:'s'+a,a,t:F[a],why:'A sample goal. Load your private file to see your own plan.',h:[.5,.5,.5,.5],f:['Write the first step for this goal','Jan 10'],q:[['First quarter milestone','Set it at your first review'],['Second quarter milestone',''],['Third quarter milestone',''],['Year-end outcome','']],m:MONTHS.map(x=>x+' step')}))}
 const G=PLAN?PLAN.G:sampleG();
-const SKL=[['JRN 110','Leather-bound modular journals','Jan to Dec · first journal Feb 28'],['ZAP 210','My Z apps: Zyllabus, Zlanner, busineZz','Jul to Dec'],['COD 101','Learn to code by making things you use','Jan to Dec'],['HW 120','Computers from scratch, to an e-ink wall','Mar to Dec · wall display hung Aug 31'],['CRF 130','Studio crafts: linocut, pottery, stained glass','Jan to Dec · mugs and ashtrays May 31 · wedding sign packed Sep 30'],['FLR 140','Floral design for the wedding','Apr to Nov · florals approved Aug 31'],['UXD 160','Web and UX design: Figma and Google\u2019s tools','Jan to Oct'],['DSN 150','Graphic design: foundations to portfolio','Jan to Dec · portfolio live Dec 15'],['BRD 170','Brand building: remake Studio Constellation','Jan to Dec · brand case study Dec 15']];
+const SKL=[['EX','A new skill','Jan · first due date in Feb],['EX','A new skill','Feb · first due date in Mar]];
 const SKD=[[1,58],[4,150],[7,242],[7,242],[8,272],[11,348]];
 const BLOCKS=PLAN&&Array.isArray(PLAN.BLOCKS)?PLAN.BLOCKS:[
- {id:'chk',l:'Weekly check-in',n:'20 minutes: what moved, what is stuck, next week\'s steps',a:'car',h:.33,d:6,c:'var(--sun)'},
+ {id:'chk',l:'Weekly check-in',n:'20 minutes: Steps',a:'car',h:.33,d:6,c:'var(--sun)'},
  {id:'cl1',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:0,opt:true},
  {id:'cl2',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:3,d:2,opt:true},
  {id:'cl3',l:'Zyllabus',n:'Optional, when you feel like it',a:'skl',h:2,d:4,opt:true},
