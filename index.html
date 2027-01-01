@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Zlanner">
 <meta name="theme-color" content="#F4EEDF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23F4EEDF' stroke='%231C1A17' stroke-width='1.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='18' cy='18' r='7' fill='%23FFD84C' stroke='%231C1A17' stroke-width='1.5'/%3E%3Ccircle cx='31' cy='11' r='2.5' fill='%231C1A17'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">innerHTML,
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -444,7 +444,7 @@ const AREAS=[
 ];
 const PLAN=(()=>{try{const p=JSON.parse(localStorage.getItem('zl27-plan')||'null');return p&&Array.isArray(p.G)&&p.G.length?p:null}catch(e){return null}})();
 /* The public copy holds no personal goals. Your own plan loads from your private file and stays in this browser. */
-function sampleG(){const F={car:'A next step in your work',mny:'A money habit you keep',hom:'A home that works for you',hlt:'A health habit you keep',com:'Time with your people',fth:'A faith or reflection practice',cre:'A finished creative project'};
+function sampleG(){const F={car:'A next step in your work',};
  return Object.keys(F).map(a=>({id:'s'+a,a,t:F[a],why:'A sample goal. Load your private file to see your own plan.',h:[.5,.5,.5,.5],f:['Write the first step for this goal','Jan 10'],q:[['First quarter milestone','Set it at your first review'],['Second quarter milestone',''],['Third quarter milestone',''],['Year-end outcome','']],m:MONTHS.map(x=>x+' step')}))}
 const G=PLAN?PLAN.G:sampleG();
 const SKL=[['JRN 110','Leather-bound modular journals','Jan to Dec · first journal Feb 28'],['ZAP 210','My Z apps: Zyllabus, Zlanner, busineZz','Jul to Dec'],['COD 101','Learn to code by making things you use','Jan to Dec'],['HW 120','Computers from scratch, to an e-ink wall','Mar to Dec · wall display hung Aug 31'],['CRF 130','Studio crafts: linocut, pottery, stained glass','Jan to Dec · mugs and ashtrays May 31 · wedding sign packed Sep 30'],['FLR 140','Floral design for the wedding','Apr to Nov · florals approved Aug 31'],['UXD 160','Web and UX design: Figma and Google\u2019s tools','Jan to Oct'],['DSN 150','Graphic design: foundations to portfolio','Jan to Dec · portfolio live Dec 15'],['BRD 170','Brand building: remake Studio Constellation','Jan to Dec · brand case study Dec 15']];
