@@ -670,7 +670,7 @@ function monthPanel(){
 function goals(){
   let h='';
   AREAS.forEach(a=>{
-    if(a.id==='skl'){h+=`<div class="area"><div class="area-head"><span class="code">Optional</span><h2>Zyllabus</h2></div><p>Optional and at your own pace. Your nine courses (journals, your Z apps, coding, the e-ink wall, studio crafts, florals, UX, graphic design and your brand) live in <a href="https://marrioncruz.github.io/zyllabus/#front">Zyllabus</a>, outside the required plan.</p></div>`;return}
+    if(a.id==='skl'){h+=`<div class="area"><div class="area-head"><span class="code">Optional</span><h2>Zyllabus</h2></div></div>`;return}
     const gs=G.filter(g=>g.a===a.id);
     h+=`<div class="area"><div class="area-head"><span class="code">${a.code}</span><h2>${esc(a.name)}</h2></div><div class="cards">`;
     gs.forEach((g,gi)=>{
