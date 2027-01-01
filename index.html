@@ -539,8 +539,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <div class="map" id="skillmap"></div>
 </section>
 </main>
-
-
+<footer><div class="wrap muted">This public page holds no personal details.<span id="bkMsg" role="status"></span></p></div></footer>
 <script>
 {
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -750,7 +749,6 @@ function review(){
   });
   $('#rgoals').innerHTML=h;
   const qs=[['moved','Moved'],['stuck','Stuck?'],['change','Changes']];
-  <footer><div class="wrap muted">This public page holds no personal details.<p class="bk">  <span id="bkMsg" role="status"></span></p></div></footer>
   if(m%3===2)qs.push(['reset','Quarter check: keep, cut or change a goal on purpose']);
   const R=S['rq-'+m]||{};
   $('#rqs').innerHTML=`<h3>Reviewing</h3>`+qs.map(([k,l])=>`<label class="flabel" for="rq-${m}-${k}">${l}</label><textarea id="rq-${m}-${k}" data-rq="${m}" data-f="${k}">${esc(R[k]||'')}</textarea>`).join('');
