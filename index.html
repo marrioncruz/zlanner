@@ -370,8 +370,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <div class="front">
     <div class="wheel" id="wheel" aria-label="Year wheel"></div>
     <div>
-      <h1 id="fronttitle">Your year, one month at a time</h1>
-      <p class="lede">Every 2027 goal has four quarterly milestones, a first step and a step each month. Finished milestones light up on the wheel and join into your constellation.</p>
+      <h1 id="fronttitle">One month at a time</h1>
       <div class="panel" id="monthpanel"></div>
     </div>
   </div>
@@ -381,7 +380,6 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <div class="hero rhead">
     <div>
       <h1>Runway to <span class="y">2027</span></h1>
-      <p class="lede">The last days of December, set up so January 10, the day your life plan's first steps begin, starts clean. About an hour a day.</p>
     </div>
     <div class="count" aria-live="polite">
       <div><div class="n" id="days">0</div><div class="l">days to 2027</div></div>
@@ -401,43 +399,36 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 
   <div class="two">
     <section class="box" aria-labelledby="hsh">
-      <h2 id="hsh">Head start, if you want one</h2>
-      <p class="muted" style="margin:6px 0 0">January steps that take five minutes. Tap one to move it onto New Year's Eve; tap again to leave it in January.</p>
+      <h2 id="hsh">Head start</h2>
       <div class="pick" id="pick"></div>
     </section>
     <section class="box" aria-labelledby="rvh">
       <h2 id="rvh">Close out 2026</h2>
-      <p class="muted" style="margin:6px 0 0">Your monthly review's questions, once, for the whole year. Answers stay on this device.</p>
       <div id="review"></div>
       <div class="save" id="saved"></div>
     </section>
   </div>
-  <footer>Every card names the 2027 goal it sets up and the year-end outcome it moves, so nothing here is busywork. The course load stays optional and is not counted.</footer>
 </section>
 
 <section data-v="goals">
   <h1>Goals and milestones</h1>
-  <p class="lede">Each goal reads like a course: what it ends as, a first step, four checkpoints you can see, and a step for every month. These are the required part of your year. Your course load stays optional and separate.</p>
   <p><a class="btn ghost" href="#outcomes" data-goadd="1">Add a goal of your own</a></p>
   <div id="goallist"></div>
 </section>
 
 <section data-v="outcomes">
   <h1>Outcomes, from 2027 to 2031</h1>
-  <p class="lede">Zlanner plans the future backward from what you want to be true. Each goal ends in an outcome; four milestones and a step every month get you there; the review checks you're on course. Tick an outcome when it's real.</p>
   <div id="outcomes"></div>
 </section>
 
 <section data-v="year">
-  <h1>The year at a glance</h1>
-  <p class="lede">Each dot is that month's step. Stars are quarterly milestones. Tap any one to mark it done.</p>
+  <h1>Year at a glance</h1>
   <div class="scroll"><div class="grid" id="yeargrid"></div></div>
   <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp; Optional Zyllabus dates: first journal Feb 28, mugs and ashtrays May 31, e-ink wall and floral design Aug 31, wedding sign Sep 30, portfolio Dec 15. Tap a month’s calendar dots to open that month.</p>
 </section>
 
 <section data-v="week">
-  <h1>Your weekly rhythm</h1>
-  <p class="lede">Your life plan blocks are the required week. Your course load is optional leisure learning: it shows dashed, counts toward nothing, and you can drop it onto any day you choose. Move any block to the day that fits your real week.</p>
+  <h1>Weekly rhythm</h1>
   <div class="budget">
     <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
     <input type="range" id="hours" min="0" max="40" step="1" value="0">
@@ -451,7 +442,6 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 
 <section data-v="review">
   <h1>Monthly review</h1>
-  <p class="lede">45 minutes on the last Sunday of each month. Mark each goal, answer three questions, and change next month's steps where you need to.</p>
   <div class="chips" id="rchips" role="group" aria-label="Month"></div>
   <div class="rv">
     <div id="rgoals"></div>
@@ -461,13 +451,11 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 
 <section data-v="books" id="books">
   <h1>Books, studied closely</h1>
-  <p class="lede">One shelf for every book you read in 2027. Each book gets the whole book report process, from choosing it to a finished report you file for your own writing. Your weekly Book study block sits in the Week view.</p>
   <div id="booksapp"></div>
 </section>
 
 <section data-v="skills">
   <h1>Zyllabus, your course load, is optional</h1>
-  <p class="lede">Your course load turns your pleasures into learning, at your own pace. It isn't part of the required plan: its hours don't count toward your week, and you choose when it fits. Its dates show faintly on the wheel and the year view only so you can see them beside your goals.</p>
   <a class="btn" href="https://marrioncruz.github.io/zyllabus/#front">Open Zyllabus, your course load</a>
   <div class="map" id="skillmap"></div>
 </section>
