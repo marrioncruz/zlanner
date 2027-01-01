@@ -707,7 +707,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.
 const CK=[['goal','Life plan','var(--sun)'],['kid','Family and school','var(--hom)'],['trip','Trip','var(--link)'],['wed','Wedding','#E8A0BF'],['work','Work','var(--path)'],['faith','Faith','var(--fth)'],['learn','Learning','var(--skl)'],['day','Holiday','var(--muted)']];
 const ckind=k=>CK.find(x=>x[0]===k)||CK[CK.length-1];
 const CST={works:'in the works',plan:'plan',opt:'optional'};
-const ZDL=[['2027-02-28','First leather journal (JRN 110)'],['2027-05-31','Mugs and ashtrays (CRF 130)'],['2027-08-31','E-ink wall display (HW 120)'],['2027-08-31','Floral design approved (FLR 140)'],['2027-09-30','Wedding sign packed (CRF 130)'],['2027-12-15','Portfolio and brand case study (DSN 150, BRD 170)']];
 let calSel=null;
 const calData=()=>{const c=S.cal||{};return{ev:Array.isArray(c.ev)?c.ev:[],nd:Array.isArray(c.nd)?c.nd:[]}};
 const ymd=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
