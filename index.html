@@ -362,7 +362,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
   <button class="edit" id="edit" type="button" aria-pressed="false">Edit plan</button>
 </div>
 <div class="wrap"><nav class="tabs" aria-label="Sections">
-  <a href="#week">Week</a><a href="#front">Current Month</a><a href="#year">Yearly Dates</a><a href="#runway">Before 2027</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#review">Review</a><a href="#books">Books</a><a href="#skills">Skills</a>
+  <a href="#week">Week</a><a href="#front">Current Month</a><a href="#year">Yearly Dates</a><a href="#runway">Before 2027</a><a href="#goals">Goals</a><a href="#outcomes">Outcomes</a><a href="#review">Review</a><a href="#books">Reading</a><a href="#skills">Skills</a>
 </nav></div></header>
 
 <main class="wrap">
@@ -379,6 +379,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 
   
 <section data-v="week">
+    <div class="wheel" id="wheel" aria-label="Year wheel"></div>
   <h1>Weekly rhythm</h1>
   <div class="budget">
     <label for="hours"><b>Hours you can give each week:</b> <span id="hoursout">not set</span></label>
@@ -393,6 +394,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 
   
 <section data-v="year">
+    <div class="wheel" id="wheel" aria-label="Year wheel"></div>
   <h1>At-a-Glance</h1>
   <div class="scroll"><div class="grid" id="yeargrid"></div></div>
   <p class="mono muted" style="margin-top:12px"><span class="dia"></span>&nbsp;</p>
@@ -454,7 +456,7 @@ section.still .dot,section.still .card,section.still .row-rise,section.still .bl
 </section>
 
 <section data-v="books" id="books">
-  <h1>Books, studied closely</h1>
+  <h1>Books</h1>
   <div id="booksapp"></div>
 </section>
 
@@ -636,7 +638,7 @@ function year(){
 const bday=b=>(S['w-'+b.id]&&Number.isInteger(S['w-'+b.id].d))?S['w-'+b.id].d:b.d;
 function week(){
   const tot=[0,0,0,0,0,0,0];
-  BLOCKS.filter(b=>!b.opt).forEach(b=>{const d=bday(b);if(d===7)for(let i=0;i<7;i++)tot[i]+=b.h/7;else tot[d]+=b.h});
+  BLOCKS.filter(b=>!b.opt).forEach(b=>{const d=bday(b);if(d===7)for(let i=0;i<7;i++)tot[i]+=b.x7;else tot[d]+=b.h});
   let h='';
   DAYN.forEach((dn,i)=>{
     const bs=BLOCKS.filter(b=>bday(b)===i||bday(b)===7);
