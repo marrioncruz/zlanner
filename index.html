@@ -440,14 +440,7 @@ const MS=MONTHS.map(m=>m.slice(0,3));
 const QDUE=['Mar 31','Jun 30','Sep 30','Dec 31'];
 const REVIEW=['Sun, Jan 31','Sun, Feb 28','Sat, Mar 27 (Easter is the 28th)','Sun, Apr 25','Sun, May 30','Sun, Jun 27','Sun, Jul 25','Sun, Aug 29','Sun, Sep 26','Sun, Oct 31','Sun, Nov 28','Sun, Dec 26'];
 const AREAS=[
- {id:'car',code:'CAR 201',name:'Career',c:'var(--car)'},
- {id:'mny',code:'MNY 110',name:'Money and income',c:'var(--mny)'},
- {id:'hom',code:'HOM 120',name:'Home and love',c:'var(--hom)'},
- {id:'hlt',code:'HLT 130',name:'Health',c:'var(--hlt)'},
- {id:'com',code:'COM 140',name:'Community',c:'var(--com)'},
- {id:'fth',code:'FTH 150',name:'Faith',c:'var(--fth)'},
- {id:'cre',code:'CRE 160',name:'Creative',c:'var(--cre)'},
- {id:'skl',code:'Optional',name:'Zyllabus (optional)',c:'var(--skl)'}
+ {id:'car',code:'CAR 201',name:'Career',c:'var(--car)'}
 ];
 const PLAN=(()=>{try{const p=JSON.parse(localStorage.getItem('zl27-plan')||'null');return p&&Array.isArray(p.G)&&p.G.length?p:null}catch(e){return null}})();
 /* The public copy holds no personal goals. Your own plan loads from your private file and stays in this browser. */
