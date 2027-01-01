@@ -560,7 +560,7 @@ const AREAS=[
 const PLAN=(()=>{try{const p=JSON.parse(localStorage.getItem('zl27-plan')||'null');return p&&Array.isArray(p.G)&&p.G.length?p:null}catch(e){return null}})();
 /* The public copy holds no personal goals. Your own plan loads from your private file and stays in this browser. */
 function sampleG(){const F={car:'A next step in your work',mny:'A money habit you keep',hom:'A home that works for you',hlt:'A health habit you keep',com:'Time with your people',fth:'A faith or reflection practice',cre:'A finished creative project'};
- return Object.keys(F).map(a=>({id:'s'+a,a,t:F[a],why:'A sample goal. Load your private file to see your own plan.',h:[.5,.5,.5,.5],f:['Write the first step for this goal','Jan 10'],q:[['First quarter milestone','Set it at your first review'],['Second quarter milestone',''],['Third quarter milestone',''],['Year-end outcome','']],m:MONTHS.map(x=>x+' step')}))}
+ return Object.keys(F).map(a=>({id:'s'+a,a,t:F[a],why:'A sample goal.',h:[.5,.5,.5,.5],f:['Write the first step for this goal','Jan 10'],q:[['First quarter milestone','Set it at your first review'],['Second quarter milestone',''],['Third quarter milestone',''],['Year-end outcome','']],m:MONTHS.map(x=>x+' step')}))}
 const G=PLAN?PLAN.G:sampleG();
 const SKL=[['EX','A new skill','Jan · first due date in Feb],['EX','A new skill','Feb · first due date in Mar]];
 const SKD=[[1,58],[4,150],[7,242],[7,242],[8,272],[11,348]];
@@ -653,7 +653,7 @@ function monthPanel(){
   const m=curM,el=$('#monthpanel');
   const all=G.map(g=>'m-'+g.id+'-'+m),nd=all.filter(done).length;
   let h=`<div class="month-head"><button class="icon" data-mv="-1" aria-label="Previous month" ${m===0?'disabled':''}>&#8592;</button><h2>${MONTHS[m]} 2027</h2><button class="icon" data-mv="1" aria-label="Next month" ${m===11?'disabled':''}>&#8594;</button></div>`;
-  if(!PLAN)h+=`<div class="first"><b>This is the public copy of Zlanner.</b><br>It shows sample goals only. Your own plan and dates stay private: use <b>Load my private file</b> at the bottom of the page, once on each device.</div>`;
+  if(!PLAN)h+=`<div class="first"><b>This is the public copy of Zlanner.</b></div>;
   if(now.getFullYear()<2027&&m===0)h+=`<p class="mono" style="margin:0">Starts Friday, January 1</p><div class="first"><b>Runway to 2027</b><br>Dec 30 to Jan 10: the small things that make day one clean. <a href="#runway" style="color:#1C1A17;font-weight:700">Open the runway</a></div>`;
   h+=`<div class="stats"><div class="stat"><b>${nd} of ${all.length}</b><span>steps done this month</span></div><div class="stat"><b>${G.reduce((n,g)=>n+hrs(g),0).toFixed(1)} h</b><span>a week of required life plan steps</span></div><div class="stat"><b>${G.filter(g=>done('o-'+g.id)).length} of ${G.length}</b><span><a href="#outcomes">outcomes reached</a></span></div></div>`;
   if(m===0){h+=`<div class="first"><h3>First steps, small enough to start this week</h3><ul class="ticks">${G.map(g=>`<li>${tick('f-'+g.id,txt('f-'+g.id,g.f[0]),'By '+g.f[1]+' · '+esc(area(g.a).name),'f-'+g.id)}</li>`).join('')}</ul></div>`}
